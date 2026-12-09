@@ -50,7 +50,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 
 ## 1. Einrichten (einmalig)
 
-1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** (GitHub-Repo „edumap-nasch13-vorlage“; den Link gibt die Lehrkraft, die diesen Skill geteilt hat) → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
+1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** https://github.com/hkletti/edumap-nasch13-vorlage → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
 2. Im öffentlichen Repo: **Settings → Pages → Branch: main, Ordner / (root) → Save**. Nach 1–2 Minuten ist die Seite unter `https://<name>.github.io/<repo>/` online. Nach jedem Bau kopiert Claude den Inhalt von `site/` aus den Quellen in das öffentliche Repo (nie `src/` oder `lehrkraft/`). Das README der Vorlage beschreibt alle Felder und Befehle.
 3. Claude muss beide Repos lesen und schreiben dürfen (in Claude: GitHub verbinden, beide Repositories zum Projekt hinzufügen).
 4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17).
@@ -64,12 +64,12 @@ Aufbau je Einheit n (Dateinamen mit Präfix `pfx`):
 - `<pfx>n01-lc` Lerncheck (aus `<pfx>n01-test.json`)
 - Einheit 0: `<pfx>001-1` Startblatt („So arbeiten wir“, noch kein Code)
 
-Die Blätter entstehen aus Python-Generatoren in `src/gen/u<n>.py` mit den Bausteinen aus `src/gen/sg.py`:
+Die Blätter entstehen aus Python-Generatoren in `src/gen/u<n>.py` mit den Bausteinen aus `src/gen/sg.py` (die Beispiel-Einheit `u1.py` der Vorlage zeigt alle Bausteine):
 - `sheet(slug, titel, blatt, einheit, buchverweis, sdg, mission, ziel, [tasks], nachhaltigkeit, [fertig-wenn])`
 - `task(überschrift, anweisung, *felder, pts=…, tip=…, think=[…])` mit Feldern `sel()` (Auswahl, erste Option richtig, Anzeige wird sortiert), `inp()` (kurze Eingabe, `ans=` feste Lösung, Alternativen als Liste), `ta()` (Freitext, `mn=` Mindestwörter, `terms=` Pflichtbegriffe: Gruppen mit `;`, Alternativen mit `|`), `chk()`, `tf()` (richtig/falsch), `assign()` (zuordnen), `grid()`, `info()`, `rule()`, `kuerzel()` (Lehrkraft bestätigt mündlich mit Kürzel), `buch()` (Seitenverweise)
 - `V("Lies")` markiert das Arbeitsverb (daraus entsteht die „So geht's“-Zeile)
 - Jedes Blatt: Mission (Geschichte aus der nachhaltigen Schülerfirma), Ziel, 3–5 Aufgaben, SDG-Bezug, „Fertig, wenn …“
-- Lerncheck: `test(slug, tid, prefix, titel, einheit, buchverweis, [mc(...)], talks, praxis, nMc=12)`. `prefix` = 3–4 Großbuchstaben, je Lerncheck eindeutig (z. B. `DLES`). `talks` = 4 Vortragsthemen mit je 4 Kernpunkten, jede Frage trägt `tk=` (Thema), damit das Los das Thema der ersten falschen Frage nimmt. `praxis` = Praxisthema aus der nachhaltigen Schülerfirma.
+- Lerncheck: `test(slug, tid, prefix, titel, einheit, buchverweis, [mc(...)], talks, praxis, nMc=12)`. `prefix` = 3–4 Großbuchstaben, je Lerncheck eindeutig (z. B. `DLES`). `talks` = 4 Vortragsthemen mit je 4 Kernpunkten, jede Frage trägt `tk=` (Thema), damit das Los das Thema der ersten falschen Frage nimmt. `praxis` = Praxisthema aus der nachhaltigen Schülerfirma. Mindestens 3 Fragen mehr als `nMc`.
 
 Länge: Lerncheck 12 Fragen (BES: 8), 15 Minuten (BES: 10). Blätter so, dass sie in einer Unterrichtsstunde machbar sind.
 
@@ -87,14 +87,14 @@ node <ordner>/src/test/pruefen.js <ordner>          # Seiten, Lerncheck, Notenbu
 
 `build.py` erledigt automatisch: Antworten → Hashes, Ablauf-Kasten oben auf jedem Blatt, „So geht's“-Zeile unter jeder Aufgabe, QR-Code + Kurzlink, Kirsch-Arcade-Emoji auf Blättern und Übersicht, Lerncheck-Seiten, Vortragskarte, Notenbuch, Übersicht `index.html`.
 
-Prüfen vor jedem Veröffentlichen (Playwright ist im Claude-Container da; einen lokalen Server mit `page.route` simulieren):
+Prüfen vor jedem Veröffentlichen (Playwright ist im Claude-Container da; einen lokalen Server mit `page.route` simulieren, wie `src/test/pruefen.js` es tut):
 - jede Seite bei 360 px und 1024 px ohne JavaScript-Fehler und ohne waagerechte Überbreite
 - je Blatt ein richtiges und ein falsches Beispiel: ✓/✗ erscheint, Speichern + Neuladen klappt, Druckansicht sauber
 - je Lerncheck: alle richtigen Antworten → 100 % und Note 1; Hash jeder Frage passt zum Schlüssel
 - keine Lösung im Klartext in `site/` (nach `data-ans` und Antworttexten suchen)
 - alle Links erreichbar
 
-Dann `site/` committen und pushen (Branch + Pull Request, Merge erst nach Okay der Lehrkraft).
+Dann die Quellen im privaten Repo committen und den Inhalt von `site/` ins öffentliche Repo kopieren (jeweils Branch + Pull Request, Merge erst nach Okay der Lehrkraft).
 
 ## 4. Lerncheck mit Sofort-Note und Kurzvortrag
 
@@ -108,18 +108,18 @@ Dann `site/` committen und pushen (Branch + Pull Request, Merge erst nach Okay d
 ## 5. Schüler-Edumap
 
 - Edumaps hat keine Programmierschnittstelle. Der Weg ist ein **JSON-Import**: `edumap/<repo>.json` erzeugen → in Edumaps **Map erstellen → Importieren → Datei** → hochladen. Jeder Import legt eine **neue** Map an. Format: https://nds.edumaps.de/docs/json
-- Aufbau: Spalte **Start** (Hallo-Kasten mit 4 Schritten, „So arbeitest du“, „🏆 Großkirschig-Liga“, Startblatt), dann je Einheit eine Spalte: Plan/Sprint-Blatt („kein Code“), Blatt 1–3 („kein Code“, „Du gibst nichts ab.“), **Lerncheck (Code → IServ)** mit Knopf zur IServ-Aufgabe. Am Ende Spalte „Für Lehrkräfte“ (nur Hinweis, keine Links zur Lehrkraft-Map).
+- Aufbau: Spalte **Start** (Hallo-Kasten mit 4 Schritten, „Zu meiner Einheit springen“, „So arbeitest du“, „🏆 Großkirschig-Liga“), dann je Einheit eine Spalte: Plan/Sprint-Blatt („kein Code“), Blatt 1–3 („kein Code“, „Du gibst nichts ab.“), **Lerncheck (Code → IServ)** mit Knopf zur IServ-Aufgabe, anonymer Rückblick. Am Ende Spalte „Für Lehrkräfte“ (nur Hinweis, keine Links zur Lehrkraft-Map).
 - Start-Nachricht (Fenster beim Öffnen, max. 500 Zeichen) endet mit: „Wichtig: Die Blätter haben keinen Code. Einen Code gibt es nur im Lerncheck.“
-- Freigabe: Map bearbeiten → Titel anklicken → **Öffentliche Freigabe** → Speichern. Für Lernende nur den Freigabe-Link mit 4. Segment teilen (`…/<id>/<nr>/<a>/<b>`), ohne Login prüfen.
+- Freigabe: Map bearbeiten → Titel anklicken → **Öffentliche Freigabe** → Speichern. Für Lernende nur den Freigabe-Link mit 4. Segment teilen (`…/<id>/<nr>/<a>/<b>`), ohne Login prüfen. Diesen Link als `schueler_map` in `config.json` eintragen (für die Lehrkraft-Map).
 - Aussehen: Hintergrund = helle Fachfarbe, Titel schwarz, Abdunkeln und Unschärfe aus. Box-Farbe dunkel mit `flags: "0"` (farbige Titelleiste, weißer Inhalt). Weiße Schrift auf Farbe nur für Überschriften, nie für Boxen mit Übungen.
 - Edumaps-Syntax (getestet): Vorlesen `<audio-de>!Text</audio>` (nur Knopf), Wort mit Lautsprecher `<audio-en>word</audio>`; Sprungmarke `!#u1` in der Box, Link `{#Text}{!#u1}`; Knopf `{#Beschriftung}{https://…}`; anonyme Umfrage `<poll1-hide>…</poll1-hide>`; Sprachübungen `<testN-en>…</testN>` (max. 1 je Box). `$#`-Überschriften sind zu blass → fett nutzen. Spoiler `??` und `<check>` taugen nicht (Spoiler versteckt ganzen Absatz, `<check>` speichert nur mit Login).
-- **Vorlesen ohne Emojis:** In Texten, die vorgelesen werden, Emojis und Pfeile weglassen oder ersetzen (→ „dann“, ✓ → „Haken“). `blatt.js` filtert sie auf den Blättern schon.
+- **Vorlesen ohne Emojis:** In Texten, die vorgelesen werden, Emojis und Pfeile weglassen oder ersetzen (→ „dann“, ✓ → „Haken“). `edumap.py` (Funktion `plain`) und `blatt.js` filtern sie schon.
 - Live-Maps später ändern: nur im eingeloggten Browser der Lehrkraft (Claude in Chrome). Bearbeiten-Modus: Inhalt steht in `textarea.ta-dataholder` jeder Box; zuerst den neuen Text dort setzen, dann `.materialedit` → Speichern (`.btn-savemat`). Titel: `.dobox-edit` → `input.box-title` → `.btn-savebox`. Nach jeder Änderung Server-Stand neu laden und gegen die Soll-Datei prüfen. Jede Box hat einen „Verlauf“ zum Zurückholen.
 
 ## 6. Lehrkraft-Edumap
 
-Eine eigene Map je Fach, **nicht** von der Schüler-Map verlinkt. Motivierend und schön, ohne Vorlesen. Keine Passwörter, Kennungen, Lösungen oder Schülerdaten.
-Spalten: **Start** (Links: Notenbuch, Schüler-Map, alle Blätter) · **Idee dahinter** (Selbstkontrolle, Code, Sofort-Note, KI-Resilienz) · **Im Unterricht** (1 Lernende öffnen die Map, 2 Blätter üben, 3 Kürzel bestätigen, 4 Lerncheck) · **Kurzvortrag** (5 Vortragskarte öffnen, 6 abhaken, V-Code) · **Noten** (7 Codes aus IServ holen, 8 Notenbuch, 9 Ab ins Notenprogramm) · je Klasse eine Spalte mit den IServ-Lehrkraft-Links der Aufgaben · **Kirsch-Arcade** (Boxen „Spiele, Liga, Witze“ und „Wo die Geheimnisse stecken“: welche Spiele es gibt, wo sie versteckt sind, wie die Liga funktioniert, dass sie nie zählt) · **Hilfe**.
+Eine eigene Map je Fach (`src/edumap_lehrkraft.py`), **nicht** von der Schüler-Map verlinkt. Motivierend und schön, ohne Vorlesen. Keine Passwörter, Kennungen, Lösungen oder Schülerdaten.
+Spalten: **Start** (Links: Notenbuch, Schüler-Map, alle Blätter) · **Idee dahinter** (Selbstkontrolle, Code, Sofort-Note, KI-Resilienz, dazu Kirsch-Arcade mit den Boxen „Spiele, Liga, Witze“ und „Wo die Geheimnisse stecken“) · **Im Unterricht** (1 Map zeigen, 2 Plan-Blatt, 3 Blätter, 4 Lerncheck) · **Kurzvortrag** (5 Wer muss vortragen, 6 abhaken, V-Code) · **Noten** (7 Codes aus IServ holen, 8 Notenbuch, 9 Ab ins Notenprogramm) · je Klasse eine Spalte mit den IServ-Lehrkraft-Links der Aufgaben · **Hilfe**.
 Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg wie oben.
 
 ## 7. IServ: Aufgaben anlegen und Codes einsammeln
@@ -132,20 +132,20 @@ Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg
 3. Beschreibung: „Gib hier nur deinen Code aus dem Lerncheck ein. Wenn du einen Kurzvortrag hattest: auch den V-Code.“
 4. Abgabe: **nur Texteingabe**, kein Datei-Upload, keine Termine nötig.
 5. Teilnehmende: die Klasse. Optional Tag (z. B. Fach) zum Filtern. Zweite Lehrkraft: Reiter **Erweitert** → verwaltende Benutzer.
-6. Speichern. Die Nummer aus der Adresse (`…/exercise/show/<ID>`) in `src/iserv.json` eintragen (`"<pfx>n01": ID`), neu bauen: Lerncheck und Edumap bekommen den Knopf zur Abgabe.
+6. Speichern. Die Nummer aus der Adresse (`…/exercise/show/<ID>`) in `src/iserv.json` eintragen (`"<pfx>n01": ID`), neu bauen: Lerncheck und Edumaps bekommen den Knopf zur Abgabe.
 
-**Codes einsammeln:** In IServ die Aufgabe öffnen (Lehrkraft-Ansicht `…/manage/exercise/show/<ID>`), alle Abgaben markieren und kopieren → im Notenbuch **„Codes einfügen“** → einfügen. Das Notenbuch findet Codes und Namen selbst, ordnet Fach und Klasse über das Präfix zu und zeigt offene Vorträge.
+**Codes einsammeln:** In IServ die Aufgabe öffnen (Lehrkraft-Ansicht `…/manage/exercise/show/<ID>`), alle Abgaben markieren und kopieren → im Notenbuch einfügen → **„Einlesen“**. Das Notenbuch findet Codes und Namen selbst, ordnet Fach und Klasse über das Präfix zu und zeigt offene Vorträge.
 
 > ⚠ **Noch nicht im Echtbetrieb getestet:** Wie IServ die Text-Abgaben genau anzeigt (eine Seite oder einzeln) und ob Kopieren aller Abgaben in einem Rutsch klappt, ist noch nicht mit echten Lerncheck-Abgaben erprobt. Beim ersten Mal mit der Lehrkraft gemeinsam ansehen und den Weg anpassen.
 
 ## 8. Notenbuch und Notenprogramm der BBS II
 
-- `notenbuch.html` liegt im Repo, lädt die Testdateien und rechnet im Browser. Daten nur im localStorage des Lehrkraft-Geräts (Knopf „Sicherung“ nutzen; Geräte gleichen sich nicht ab).
+- `notenbuch.html` liegt im öffentlichen Repo, lädt die Testdateien und rechnet im Browser. Daten nur im localStorage des Lehrkraft-Geräts (Knopf „Sicherung“ nutzen; Geräte gleichen sich nicht ab).
 - Funktionen: Namensliste laden, Codes einfügen, Noten/Punkte-Ansicht, Ø % je Person (abgeschnitten, ungültig = 0 %, fehlende nicht gezählt, Spalte „Abgaben n von m“), offene Vorträge mit ✓/✗, CSV je Lerncheck, Drucken.
 - **Weg ins Notenprogramm „Notenberechnung – BBS II Wolfsburg“:**
   1. Im Notenprogramm die Klasse + das Fach öffnen → **Als CSV exportieren**.
   2. Im Notenbuch **„Namensliste einfügen“** → diese CSV laden (Namen „Nachname, Vorname“ in derselben Reihenfolge).
-  3. Im Notenbuch **„Datei fürs Notenprogramm“** → Klasse wählen → Datei speichern. Format wie der Export: UTF-8 mit BOM, CRLF, alle Felder in Anführungszeichen, `;` getrennt, Spalten Klasse;Fach/Lernfeld;Lehrkraft;Nachname;Vorname;Schriftlich (%);Note schriftlich;Mitarbeit (%);Note Mitarbeit;Gesamt (%);Notenschnitt erlasskonform;Note erlasskonform;Vorschlag nach Prozent;Zeugnisnote;Arbeitsverhalten;Sozialverhalten. Schriftlich (%) = Ø % der Lernchecks, Mitarbeit leer.
+  3. Im Notenbuch **„Datei fürs Notenprogramm“** → Klasse wählen → Datei speichern. Format wie der Export: UTF-8 mit BOM, CRLF, alle Felder in Anführungszeichen, `;` getrennt, Spalten Klasse;Fach/Lernfeld;Lehrkraft;Nachname;Vorname;Schriftlich (%);Note schriftlich;Mitarbeit (%);Note Mitarbeit;Gesamt (%);Notenschnitt erlasskonform;Note erlasskonform;Vorschlag nach Prozent;Zeugnisnote;Arbeitsverhalten;Sozialverhalten. Schriftlich (%) = Ø % der Lernchecks, Mitarbeit leer, Lehrkraft = `kuerzel` aus config.json.
   4. Im Notenprogramm **„Teilleistung importieren“** → Datei wählen. Die Mitarbeit trägt die Lehrkraft selbst ein.
 
 > ⚠ **Noch nicht im Echtbetrieb getestet:** Der Import in das Notenprogramm ist nach Absprache mit dem Programm-Autor gebaut, aber noch nicht mit echten Noten ausprobiert. Unklar ist auch, ob mehrere Teilleistungen gehen, wenn eine zweite Lehrkraft im Fach schon eine importiert. Ausweg: Lernchecks als eine Klausur „Lernchecks“ mit 100 Punkten eintragen, Ø % als Punkte. Beim ersten Mal gemeinsam prüfen.
@@ -161,7 +161,7 @@ Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg
 - `site/assets/kirsche.js`, eingebunden auf Blättern und Übersicht, **nie** auf Lerncheck, Notenbuch oder Vortragskarte.
 - Je Blatt ist ein Emoji (fest aus der Blatt-ID gewählt) ein Versteck: **3× antippen** startet ein Mini-Spiel (Kirschfall, Kirschschlange, Wurmfeld). Toasts wie „Großkirschiger Move!“ nach richtigen Antworten, Bonusfrage „🐬 Für Neugierige“ auf etwa jedem dritten Blatt, „42“ in ein Textfeld tippen löst einen Gag aus.
 - Sprache: „großkirschig“ = groß gedacht und funktioniert, „kleinkirschig“ = kleinkariert. Ernst wie Fachbegriffe einstreuen.
-- **Bestenliste** `bestenliste.html`: Spitznamen aus „Adjektiv + Tier + Zahl“ (keine Freitexte, keine echten Namen). Ohne Server zählt die Liste je Gerät. Für eine gemeinsame Liga braucht es einen Webspace mit PHP: `liga.php` hochladen und die Adresse in `kirsche.js` bei `API` eintragen.
+- **Bestenliste** `bestenliste.html`: Spitznamen aus „Adjektiv + Tier + Zahl“ (keine Freitexte, keine echten Namen). Ohne Server zählt die Liste je Gerät. Für eine gemeinsame Liga braucht es einen Webspace mit PHP: `extras/liga.php` hochladen (eigene github.io-Adresse und Fachnamen darin eintragen) und die Adresse in `kirsche.js` bei `API` eintragen.
 - Die Lehrkraft-Map erklärt Verstecke, Spiele und Liga, die Schüler-Map hat nur die Box „🏆 Großkirschig-Liga“.
 
 ## 11. Fallstricke
