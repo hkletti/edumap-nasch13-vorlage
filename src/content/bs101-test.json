@@ -1,0 +1,268 @@
+{
+ "id": "BS1",
+ "prefix": "BPRA",
+ "title": "Lerncheck Beispiel Einheit 1 Gut präsentieren",
+ "lf": "BEISPIEL · Einheit 1 · Gut präsentieren",
+ "minutes": 15,
+ "nMc": 12,
+ "nNum": 0,
+ "book": "Lehrbuch, S. 1–10",
+ "iservTitle": "BFS-HW · Beispiel · Lerncheck Einheit 1 Gut präsentieren (NaSch13)",
+ "talks": {
+  "plan": {
+   "t": "Einen Vortrag planen",
+   "k": [
+    "nennt die drei Teile",
+    "erklärt den Einstieg",
+    "nennt 2–3 Hauptpunkte",
+    "zeigt einen Stichwortzettel"
+   ]
+  },
+  "talk": {
+   "t": "Frei sprechen",
+   "k": [
+    "spricht langsam und deutlich",
+    "hält Blickkontakt",
+    "macht Pausen",
+    "liest nicht ab"
+   ]
+  },
+  "fb": {
+   "t": "Feedback geben",
+   "k": [
+    "beginnt mit einem Lob",
+    "gibt einen konkreten Tipp",
+    "nutzt eine Ich-Botschaft",
+    "bleibt freundlich"
+   ]
+  },
+  "nach": {
+   "t": "Ein Beispiel aus der nachhaltigen Schülerfirma",
+   "k": [
+    "nennt ein Beispiel",
+    "erklärt, warum es nachhaltig ist",
+    "passt zum Thema",
+    "spricht frei"
+   ]
+  }
+ },
+ "praxis": {
+  "t": "Unsere nachhaltige Schülerfirma in 1 Minute vorstellen",
+  "k": [
+   "was wir machen",
+   "was daran nachhaltig ist",
+   "was ich dort tue",
+   "ein klarer Schluss"
+  ]
+ },
+ "questions": [
+  {
+   "type": "mc",
+   "q": "Welche drei Teile hat ein Vortrag?",
+   "options": [
+    "Einstieg, Hauptteil, Schluss",
+    "Anfang, Pause, Ende",
+    "Frage, Antwort, Frage",
+    "Titel, Bild, Danke"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "plan"
+  },
+  {
+   "type": "mc",
+   "q": "Wozu dient der Einstieg?",
+   "options": [
+    "Er weckt Interesse.",
+    "Er wiederholt alles.",
+    "Er sagt nur Danke.",
+    "Er ist unwichtig."
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "plan"
+  },
+  {
+   "type": "mc",
+   "q": "Was steht auf einem guten Stichwortzettel?",
+   "options": [
+    "Schlüsselwörter",
+    "der ganze Text",
+    "gar nichts",
+    "nur Bilder von Katzen"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "plan"
+  },
+  {
+   "type": "mc",
+   "q": "Wie viele Hauptpunkte passen in einen Zwei-Minuten-Vortrag?",
+   "options": [
+    "2 bis 3",
+    "10",
+    "1 Satz",
+    "20"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "plan"
+  },
+  {
+   "type": "mc",
+   "q": "Was gehört in den Schluss?",
+   "options": [
+    "eine kurze Zusammenfassung",
+    "ein ganz neues Thema",
+    "eine lange Liste",
+    "nichts"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "plan"
+  },
+  {
+   "type": "mc",
+   "q": "Wohin schaust du beim Sprechen?",
+   "options": [
+    "zu den Zuhörenden",
+    "auf den Boden",
+    "nur auf den Zettel",
+    "aus dem Fenster"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "talk"
+  },
+  {
+   "type": "mc",
+   "q": "Wie sprichst du am besten?",
+   "options": [
+    "langsam und deutlich",
+    "sehr schnell",
+    "ganz leise",
+    "ohne Pausen"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "talk"
+  },
+  {
+   "type": "mc",
+   "q": "Was hilft gegen Aufregung?",
+   "options": [
+    "vorher laut üben",
+    "gar nicht üben",
+    "alles ablesen",
+    "schneller sprechen"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "talk"
+  },
+  {
+   "type": "mc",
+   "q": "Wann machst du eine kurze Pause?",
+   "options": [
+    "nach einem wichtigen Punkt",
+    "mitten im Wort",
+    "nie",
+    "nach jedem Wort"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "talk"
+  },
+  {
+   "type": "mc",
+   "q": "Was ist Blickkontakt?",
+   "options": [
+    "die Leute anschauen",
+    "die Augen schließen",
+    "auf das Handy schauen",
+    "an die Decke schauen"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "talk"
+  },
+  {
+   "type": "mc",
+   "q": "Welches Feedback ist hilfreich?",
+   "options": [
+    "ein Lob und ein konkreter Tipp",
+    "„War schlecht.“",
+    "„Egal.“",
+    "nur Kritik"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "fb"
+  },
+  {
+   "type": "mc",
+   "q": "Womit beginnt gutes Feedback?",
+   "options": [
+    "mit etwas Positivem",
+    "mit einem Fehler",
+    "mit einem Witz über die Person",
+    "mit einer Note"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "fb"
+  },
+  {
+   "type": "mc",
+   "q": "Was ist eine Ich-Botschaft?",
+   "options": [
+    "„Mir hat dein Beispiel gefallen.“",
+    "„Du kannst das nicht.“",
+    "„Alle fanden es doof.“",
+    "„Man macht das so nicht.“"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "fb"
+  },
+  {
+   "type": "mc",
+   "q": "Warum soll ein Tipp konkret sein?",
+   "options": [
+    "damit man weiß, was man ändern kann",
+    "damit er länger ist",
+    "damit er streng klingt",
+    "damit niemand ihn versteht"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "fb"
+  },
+  {
+   "type": "mc",
+   "q": "Was zeigt ein gutes Beispiel im Hauptteil?",
+   "options": [
+    "dass der Punkt im Alltag passt",
+    "dass man viel weiß",
+    "dass der Vortrag länger wird",
+    "nichts"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "nach"
+  },
+  {
+   "type": "mc",
+   "q": "Warum spülen wir an der Kaffeebar Becher statt Einweg zu nutzen?",
+   "options": [
+    "weniger Müll",
+    "mehr Müll",
+    "es ist schneller",
+    "es ist Pflicht"
+   ],
+   "correct": 0,
+   "ref": "Lehrbuch, S. 1–10",
+   "tk": "nach"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "formatversion": 3,
+ "format": "Edumaps map export. Documentation: https://www.edumaps.de/docs/json",
+ "mapdata": {
+  "title": "BEISPIEL · BFS-HW – Startup NaSch13",
+  "subtitle": "Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen",
+  "tags": "Beispiel BFS-HW NaSch13 Scrum",
+  "mapbg": "#f3f4f6",
+  "mapfont": "0",
+  "mapformat": "0",
+  "maptype": "0",
+  "flags": "0",
+  "language": "de",
+  "extras": null,
+  "mapmessage": "👋 Fang links bei START an – oder tippe im Kasten „Zu meiner Einheit springen“ auf dein Thema. Wichtig: Die Blätter haben keinen Code. Einen Code gibt es nur im Lerncheck."
+ },
+ "paths": [
+  {
+   "title": "🚀 START",
+   "visiblefrom": null,
+   "visibleuntil": null,
+   "annotation": "Hier beginnst du. Lies „Hallo“ und tippe auf 🔊.",
+   "color": "#0f1222",
+   "flags": "0",
+   "widthmode": "1",
+   "extras": null,
+   "boxes": [
+    {
+     "title": "👋 Hallo! Hier startest du",
+     "content": "BEISPIEL für die **Nachhaltige Schülerfirma 13 der BBS II Wolfsburg** – BFS-HW · Berufsfachschule Hauswirtschaft (1-jährig).\n\n<audio-de>!So geht es in 4 Schritten. 1. Einheit wählen – im Kasten „Zu meiner Einheit springen“ antippen. 2. Von oben nach unten arbeiten: Plan, dann Blätter, dann Lerncheck, dann Rückblick 3. Blätter: nur üben. Kein Code, keine Abgabe. Das Blatt zeigt sofort Haken oder Kreuz. 4. Lerncheck: mit Code. Den Code gibst du in IServ ab. Das gibt deine Note. Ganz neu hier? Mach zuerst das Startblatt. Dort gibt es noch keinen Code. Den ersten Code bekommst du im Lerncheck von Einheit 1.</audio> 🔊 **Vorlesen lassen**\n\n**So geht's in 4 Schritten:**\n 1. **Einheit wählen** – im Kasten „Zu meiner Einheit springen“ antippen.\n2. **Von oben nach unten** arbeiten: 📋 Plan → 📄 Blätter → ✅ Lerncheck → 💬 Rückblick\n3. **Blätter: nur üben.** Kein Code, keine Abgabe. Das Blatt zeigt sofort ✓ oder ✗.\n4. **Lerncheck: mit Code.** Den Code gibst du in IServ ab. Das gibt deine Note.\n\n👉 **Ganz neu hier?** Mach zuerst das Startblatt. Dort gibt es **noch keinen Code**. Den ersten Code bekommst du im Lerncheck von Einheit 1.\n\n{#▶ Startblatt öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs001-1}",
+     "subject": "Start",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#0f1222",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "🧭 Zu meiner Einheit springen",
+     "content": "{#Einheit 1: Gut präsentieren}{!#u1}\n\n{#📚 Alle Beispiel-Blätter}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}",
+     "subject": "Start",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#0f1222",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "📖 So arbeitest du",
+     "content": "<audio-de>!So arbeitest du. Drei Schritte. 1. Üben – kein Code. Plan und Blätter ausfüllen, am Handy oder am PC. Das Blatt zeigt sofort Haken oder Kreuz. Nach 2 Fehlern kommt ein Tipp. Du gibst nichts in IServ ab. Das zählt als Mitarbeit. 2. Lerncheck – mit Code. Am Ende jeder Einheit: 15 Minuten, allein, Seite nicht verlassen. Am Ende siehst du sofort deine Note und bekommst einen Code. 3. Code in IServ abgeben. Bei der Aufgabe „BFS-HW · Beispiel · Lerncheck …“. Gut zu wissen: Alles wird nur auf deinem Gerät gespeichert. Vielleicht wirst du für einen Kurzvortrag (2 Minuten) gelost. Dann gehst du in der nächsten Stunde zu Herrn/Frau NAME und gibst danach den V-Code bei derselben IServ-Aufgabe ab.</audio> 🔊 **Vorlesen lassen**\n\n 1. **Üben – kein Code.** Plan und Blätter ausfüllen, am Handy oder am PC. Das Blatt zeigt sofort ✓ oder ✗. Nach 2 Fehlern kommt ein Tipp. Du gibst **nichts** in IServ ab. Das zählt als Mitarbeit.\n2. **Lerncheck – mit Code.** Am Ende jeder Einheit: 15 Minuten, allein, Seite nicht verlassen. Am Ende siehst du sofort deine **Note** und bekommst einen **Code**.\n3. **Code in IServ abgeben.** Bei der Aufgabe „BFS-HW · **Beispiel** · Lerncheck …“.\n\n**Gut zu wissen:** Alles wird nur auf deinem Gerät gespeichert. Vielleicht wirst du für einen **Kurzvortrag (2 Minuten)** gelost. Dann gehst du in der nächsten Stunde zu Herrn/Frau NAME und gibst danach den **V-Code** bei derselben IServ-Aufgabe ab.",
+     "subject": "Start",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#0f1222",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "🏆 Großkirschig-Liga",
+     "content": "Auf den Arbeitsblättern sind kleine **Geheimnisse** versteckt. Wer eins findet, kann spielen und landet in der Bestenliste.\n\nEchte Namen gibt es dort nicht, nur Spitznamen. Zählt **nicht** für die Note.\n\n{#🏆 Zur Liga}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bestenliste.html}",
+     "subject": "Start",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#85144b",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    }
+   ]
+  },
+  {
+   "title": "Einheit 1: Gut präsentieren",
+   "visiblefrom": null,
+   "visibleuntil": null,
+   "annotation": "⬇ Von oben nach unten arbeiten",
+   "color": "#b45309",
+   "flags": "0",
+   "widthmode": "0",
+   "extras": null,
+   "boxes": [
+    {
+     "title": "📋 Schritt 1 · Mein Plan (kein Code)",
+     "content": "!#u1\n**Einheit 1: Gut präsentieren**\n\nDein Sprint: Ziel, Backlog, Burndown, Tagesnotiz und Rückblick. **Jede Woche weiter ausfüllen.**\n\n{#▶ Plan öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs100-1}",
+     "subject": "Plan",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#b45309",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "📄 Schritt 2 · Blatt 1 (kein Code)",
+     "content": "**Mein Vortrag hat einen Plan**\n\n{#▶ Blatt 1 öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs101-1}\n\n✓ Fertig, wenn alle Aufgaben grün sind. Dann: im Plan abhaken. Du gibst nichts ab.",
+     "subject": "Einheit 1",
+     "booktime": null,
+     "booklimit": "0",
+     "color": null,
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "📄 Schritt 3 · Blatt 2 (kein Code)",
+     "content": "**Frei sprechen**\n\n{#▶ Blatt 2 öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs101-2}\n\n✓ Fertig, wenn alle Aufgaben grün sind. Dann: im Plan abhaken. Du gibst nichts ab.",
+     "subject": "Einheit 1",
+     "booktime": null,
+     "booklimit": "0",
+     "color": null,
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "📄 Schritt 4 · Blatt 3 (kein Code)",
+     "content": "**Fair Feedback geben**\n\n{#▶ Blatt 3 öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs101-3}\n\n✓ Fertig, wenn alle Aufgaben grün sind. Dann: im Plan abhaken. Du gibst nichts ab.",
+     "subject": "Einheit 1",
+     "booktime": null,
+     "booklimit": "0",
+     "color": null,
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "✅ Schritt 5 · Lerncheck (Code → IServ)",
+     "content": "**Erst wenn alle Blätter fertig sind.** 15 Minuten, allein, Seite nicht verlassen.\n\n{#▶ Lerncheck starten}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/bs101-lc}\n\nDanach: **Code** in IServ abgeben 👇\n\n**Abgabe in IServ:** Aufgabe „BFS-HW · Beispiel · Lerncheck …“",
+     "subject": "Lerncheck",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#15803d",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    },
+    {
+     "title": "💬 Schritt 6 · Rückblick (anonym)",
+     "content": "Wie lief die Einheit für dich? Tippe an – niemand sieht, wer was gewählt hat.\n\n<poll1-hide>\n😀 Lief gut\n😐 Ging so\n😟 War schwierig\n</poll1-hide>",
+     "subject": "Retro",
+     "booktime": null,
+     "booklimit": "0",
+     "color": "#475569",
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    }
+   ]
+  },
+  {
+   "title": "Für Lehrkräfte",
+   "visiblefrom": null,
+   "visibleuntil": null,
+   "annotation": null,
+   "color": "#64748b",
+   "flags": "0",
+   "widthmode": "0",
+   "extras": null,
+   "boxes": [
+    {
+     "title": "Hinweise",
+     "content": "Eigene Aufgaben mit Seitenverweisen auf *Titel des Lehrbuchs (Autor, Verlag, Jahr)*. Aus dem Buch wird nichts kopiert. nach den Rahmenrichtlinien des Fachs. Die Blätter speichern nur auf dem Gerät der Lernenden. Lösungen und Auswertung liegen nicht im Internet.\n\n**Rückblick-Umfragen:** Die Stimmen siehst nur du (Bearbeitungsmodus). Zum Schuljahresende in jeder Rückblick-Box zurücksetzen.",
+     "subject": "Lehrkräfte",
+     "booktime": null,
+     "booklimit": "0",
+     "color": null,
+     "flags": "0",
+     "ratingmode": "0",
+     "position": null,
+     "visiblefrom": null,
+     "visibleuntil": null,
+     "extras": null
+    }
+   ]
+  }
+ ]
+}

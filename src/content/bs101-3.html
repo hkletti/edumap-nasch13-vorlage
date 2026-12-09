@@ -1,0 +1,53 @@
+<!--meta
+title: Fair Feedback geben
+blatt: Blatt 3 · Feedback
+lf: BEISPIEL · Einheit 1 · Gut präsentieren
+book: Lehrbuch, S. 1–10 · eigene Aufgaben
+sdg: SDG 4 Hochwertige Bildung
+-->
+
+<div class="card mission">
+  <div class="kicker">Deine Mission <button class="speak no-print" type="button">🔊 Vorlesen</button></div>
+  <p>Nach Mias Vortrag soll das Team Feedback geben. Jonas sagt nur: „War schlecht.“ Mia ist traurig.</p>
+</div>
+
+<div class="card goal">
+  <div class="kicker">Dein Ziel heute</div>
+  <p>Am Ende kannst du Feedback freundlich, genau und hilfreich formulieren.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> Gutes Feedback</h2>
+  <p><span class="verb">Wähle</span> das bessere Feedback.</p>
+  <label class="f">Welches Feedback hilft Mia?</label>
+  <select data-k="f1" data-ans="Dein Einstieg mit der Frage war gut. Sprich beim Hauptteil etwas langsamer." data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."><option></option><option>Alles super!</option><option>Dein Einstieg mit der Frage war gut. Sprich beim Hauptteil etwas langsamer.</option><option>Keine Ahnung.</option><option>War schlecht.</option></select>
+</div>
+
+<div class="card proof">
+  <h2><span class="n">2</span> Ich-Botschaft</h2>
+  <p><span class="verb">Schreib</span> ein Feedback zu Mias Vortrag mit einem Lob und einem Tipp.</p>
+  <label class="f">Mein Feedback:</label>
+  <textarea data-k="f2" data-min="12" data-terms="ich|mir" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."></textarea>
+  <label class="f">Bestätigt von (Kürzel der Lehrkraft)</label>
+  <input type="text" data-k="kz3" placeholder="Kürzel">
+  <div class="think no-print" hidden><div class="kicker">Hast du an … gedacht?</div><label class="check"><input type="checkbox"><span>zuerst etwas Gutes</span></label><label class="check"><input type="checkbox"><span>dann ein konkreter Tipp</span></label><label class="check"><input type="checkbox"><span>freundlich mit „ich“</span></label></div>
+</div>
+
+<div class="card sprint">
+  <h2><span class="n">3</span> Mein Mini-Board</h2>
+  <p class="muted">Tippe bei jeder Aufgabe den Stand an: Offen → In Arbeit → Erledigt.</p>
+  <div class="task" data-task="a1" data-pts="1"><span class="pts">1</span><span class="txt">Gutes Feedback</span><span class="state"><button data-s="0">Offen</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="task" data-task="a2" data-pts="3"><span class="pts">3</span><span class="txt">Ich-Botschaft</span><span class="state"><button data-s="0">Offen</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="progress"><i id="bar"></i></div><small id="barlbl"></small>
+</div>
+
+<div class="card eco">
+  <div class="kicker">Nachhaltig gedacht</div>
+  <p>Faires Feedback macht Teams stark, auch in unserer nachhaltigen Schülerfirma (SDG 4).</p>
+</div>
+
+<div class="card done">
+  <div class="kicker">Fertig, wenn …</div>
+  <label class="check"><input type="checkbox" data-k="d1"><span>Aufgabe 1 ist grün,</span></label>
+  <label class="check"><input type="checkbox" data-k="d2"><span>dein Feedback ist bestätigt.</span></label>
+</div>

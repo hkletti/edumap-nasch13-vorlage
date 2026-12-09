@@ -1,0 +1,50 @@
+[
+ {
+  "s": "index.html",
+  "code": "Übersicht",
+  "e": "🧭",
+  "where": "🧭 So läuft es",
+  "g": "Wurmfeld",
+  "bonus": false
+ },
+ {
+  "s": "bs001-1.html",
+  "code": "bs001-1",
+  "e": "✅",
+  "where": "✅ Fertig?",
+  "g": "Wurmfeld",
+  "bonus": false
+ },
+ {
+  "s": "bs100-1.html",
+  "code": "bs100-1",
+  "e": "🗓️",
+  "where": "🗓️ Plan-Blatt – kein Code",
+  "g": "Kirschschlange",
+  "bonus": true
+ },
+ {
+  "s": "bs101-1.html",
+  "code": "bs101-1",
+  "e": "✅",
+  "where": "✅ Fertig?",
+  "g": "Kirschschlange",
+  "bonus": false
+ },
+ {
+  "s": "bs101-2.html",
+  "code": "bs101-2",
+  "e": "👆",
+  "where": "1 Tipps fürs Sprechen",
+  "g": "Wurmfeld",
+  "bonus": false
+ },
+ {
+  "s": "bs101-3.html",
+  "code": "bs101-3",
+  "e": "👆",
+  "where": "1 Gutes Feedback",
+  "g": "Kirschschlange",
+  "bonus": false
+ }
+]

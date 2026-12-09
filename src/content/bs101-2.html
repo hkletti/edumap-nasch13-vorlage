@@ -1,0 +1,65 @@
+<!--meta
+title: Frei sprechen
+blatt: Blatt 2 · Sprechen
+lf: BEISPIEL · Einheit 1 · Gut präsentieren
+book: Lehrbuch, S. 1–10 · eigene Aufgaben
+sdg: SDG 4 Hochwertige Bildung
+-->
+
+<div class="card mission">
+  <div class="kicker">Deine Mission <button class="speak no-print" type="button">🔊 Vorlesen</button></div>
+  <p>Mia ist aufgeregt. Ihr Teamkollege Jonas sagt: „Schau die Leute an und sprich langsam. Dann klappt das.“</p>
+</div>
+
+<div class="card goal">
+  <div class="kicker">Dein Ziel heute</div>
+  <p>Am Ende kennst du fünf Tipps für freies Sprechen und kannst sie anwenden.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">1</span> Tipps fürs Sprechen</h2>
+  <p><span class="verb">Entscheide</span>: richtig oder falsch?</p>
+  <table class="t">
+    <tr><th>Aussage</th><th>Richtig oder falsch?</th></tr>
+    <tr><td>Ich schaue die Zuhörenden an.</td><td><select data-k="f1" data-ans="richtig" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."><option></option><option>falsch</option><option>richtig</option></select></td></tr>
+    <tr><td>Ich lese alles vom Zettel ab.</td><td><select data-k="f2" data-ans="falsch" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."><option></option><option>falsch</option><option>richtig</option></select></td></tr>
+    <tr><td>Ich mache nach wichtigen Punkten eine kurze Pause.</td><td><select data-k="f3" data-ans="richtig" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."><option></option><option>falsch</option><option>richtig</option></select></td></tr>
+    <tr><td>Ich spreche so schnell wie möglich.</td><td><select data-k="f4" data-ans="falsch" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10."><option></option><option>falsch</option><option>richtig</option></select></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span> Fachwort</h2>
+  <p><span class="verb">Schreib</span> das Wort in das Feld.</p>
+  <label class="f">Wenn ich die Leute anschaue, halte ich …</label>
+  <input type="text" data-k="f5" data-ans="Blickkontakt|Augenkontakt" placeholder="zwei Wörter" data-tip="Tipp: Lies noch mal den Infokasten und im Buch „Lehrbuch“, S. 1–10.">
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span> Üben</h2>
+  <p><span class="verb">Übe</span> deinen Einstieg dreimal laut. <span class="verb">Hake ab</span>, was geklappt hat.</p>
+  <label class="check"><input type="checkbox" data-k="f6"><span>langsam gesprochen</span></label>
+  <label class="check"><input type="checkbox" data-k="f7"><span>Blickkontakt gehalten</span></label>
+  <label class="check"><input type="checkbox" data-k="f8"><span>höchstens auf den Zettel geschaut</span></label>
+</div>
+
+<div class="card sprint">
+  <h2><span class="n">4</span> Mein Mini-Board</h2>
+  <p class="muted">Tippe bei jeder Aufgabe den Stand an: Offen → In Arbeit → Erledigt.</p>
+  <div class="task" data-task="a1" data-pts="2"><span class="pts">2</span><span class="txt">Tipps fürs Sprechen</span><span class="state"><button data-s="0">Offen</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="task" data-task="a2" data-pts="1"><span class="pts">1</span><span class="txt">Fachwort</span><span class="state"><button data-s="0">Offen</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="task" data-task="a3" data-pts="2"><span class="pts">2</span><span class="txt">Üben</span><span class="state"><button data-s="0">Offen</button><button data-s="1">In Arbeit</button><button data-s="2">Erledigt</button></span></div>
+  <div class="progress"><i id="bar"></i></div><small id="barlbl"></small>
+</div>
+
+<div class="card eco">
+  <div class="kicker">Nachhaltig gedacht</div>
+  <p>Mut zum Sprechen hilft in der Ausbildung und im Leben (SDG 4).</p>
+</div>
+
+<div class="card done">
+  <div class="kicker">Fertig, wenn …</div>
+  <label class="check"><input type="checkbox" data-k="d1"><span>du kennst die Tipps,</span></label>
+  <label class="check"><input type="checkbox" data-k="d2"><span>Aufgaben 1–2 sind grün,</span></label>
+  <label class="check"><input type="checkbox" data-k="d3"><span>du hast laut geübt.</span></label>
+</div>

@@ -1,0 +1,42 @@
+{
+ "owner": "DEIN-GITHUB-NAME",
+ "repo": "nasch13-bfs-hw-beispiel",
+ "fach": "BEISPIEL",
+ "fach_name": "Beispiel",
+ "pfx": "bs",
+ "codepfx": "BS",
+ "short": "BFS-HW",
+ "label": "BFS-HW · Berufsfachschule Hauswirtschaft (1-jährig)",
+ "klasse": "KLASSE",
+ "klassen": [
+  "KLASSE"
+ ],
+ "title": "Beispiel · BFS-HW – Startup NaSch13",
+ "schuljahr": "2026/27",
+ "book": "Titel des Lehrbuchs (Autor, Verlag, Jahr)",
+ "bookshort": "Lehrbuch",
+ "grundlage": "nach den Rahmenrichtlinien des Fachs",
+ "vortrag": 120,
+ "lcmin": 15,
+ "color": "#f3f4f6",
+ "farbe": "#475569",
+ "mode": "bfs",
+ "talk_who": "Herrn/Frau NAME",
+ "talk_pct": 17,
+ "kuerzel": "XX",
+ "iserv_base": "https://bbs2wob.de/iserv/exercise/show/",
+ "units": {
+  "1": "Gut präsentieren"
+ },
+ "pages": {
+  "1": [
+   1,
+   10
+  ]
+ },
+ "lehrkraefte": "NAME (in IServ verwaltend)",
+ "kontakt": "**NAME**: Fach und Bildungsgang",
+ "schueler_map": "",
+ "bg_lang": "Berufsfachschule Hauswirtschaft (1-jährig)",
+ "dark": "#334155"
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lerncheck-Auswertung · NaSch13 · nur für Lehrkräfte</title>
+<style>
+:root{--ink:#0f1222;--muted:#5b6270;--line:#e3e6ec;--bg:#f5f6fb;--blue:#3563c9;--green:#13996b;--red:#c53030;--amber:#b7791f;--brand:#00b37e;--brand2:#6d4aff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2rem 0;font-weight:800}.muted{color:var(--muted)}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 4px 18px rgba(15,18,34,.07)}
+textarea{width:100%;min-height:170px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border:1.5px solid #cfd5de;border-radius:8px}
+input[type=number]{width:4.4rem;padding:4px;border:1.5px solid #cfd5de;border-radius:6px;font:inherit}
+input[type=date],input[type=text],select{padding:4px 6px;border:1.5px solid #cfd5de;border-radius:6px;font:inherit}
+.btn{border:0;border-radius:99px;padding:.55rem .95rem;font:600 .92rem system-ui;background:var(--ink);color:#fff;cursor:pointer;margin:4px 6px 4px 0;display:inline-block}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{padding:.3rem .6rem;font-size:.8rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs button{border:0;border-radius:99px;padding:.5rem 1rem;font:700 .92rem system-ui;background:#e8e9f3;cursor:pointer}
+.tabs button.on{background:linear-gradient(90deg,var(--brand2),var(--brand));color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:.88rem}
+th{background:var(--bg);font-size:.78rem;position:sticky;top:0}
+.flag{display:inline-block;background:#fdecec;color:var(--red);border-radius:6px;padding:1px 6px;margin:1px;font-size:.76rem;font-weight:600}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+details{margin:4px 0}summary{cursor:pointer;color:var(--blue)}
+.talk{background:#fff8ec;border:1.5px solid #ffd89a;border-radius:8px;padding:6px 8px;margin-top:6px}
+.wt{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px}
+.wt label{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:.85rem}
+.scroll{overflow:auto;max-height:75vh}
+.g1,.g2{background:#e7fbf3}.g5,.g6,.g7{background:#fdecec}
+.modal{position:fixed;inset:0;background:rgba(15,18,34,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}.modal .box{background:#fff;border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.vk{border:2px solid var(--ink);border-radius:14px;padding:14px}
+.vk svg{width:170px;height:170px;float:right;margin:0 0 8px 10px}
+.sheet,.vkprint{display:none}
+@media print{
+  body{background:#fff}.wrap>*:not(#sheets){display:none!important}.modal{display:none!important}
+  #sheets{display:block!important}
+  .sheet,.vkprint{display:block;page-break-after:always;border:1px solid #999;border-radius:8px;padding:14px;margin:0 0 10px}
+}
+</style></head><body>
+<div class="wrap">
+<h1>Lerncheck-Auswertung und Noten</h1>
+<p class="muted">Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen · <b>Nur für Lehrkräfte. Diese Datei enthält die Lösungen und gehört nicht ins Internet.</b> Alles läuft offline in diesem Browser; nichts wird gesendet.</p>
+
+<div class="card">
+  <b>1. Alle Codes des Schuljahres</b> <span class="muted">– neue Codes einfach unten anhängen. Eine Zeile pro Code: Name und Code, z. B. „Mia Muster · BFRI-…“. Vortragscodes (V-…) und Klassenzeilen („Klasse: KLASSE“) dürfen dazwischen stehen.</span>
+  <textarea id="inp" placeholder="Klasse: KLASSE&#10;Mia Muster · BFRI-1A2B-…&#10;Mia Muster · V-BFRI-…"></textarea>
+  <div><button class="btn" id="run">Auswerten</button><button class="btn ghost" id="draw">Kurzvorträge auslosen</button><button class="btn ghost" id="backup">Sicherung speichern</button><label class="btn ghost">Sicherung laden<input type="file" id="restore" accept=".json" hidden></label></div>
+  <p class="muted" style="margin:.3rem 0 0">Die Daten bleiben nur in diesem Browser. Speichere regelmäßig eine Sicherung (Datei) auf deinem Dienstrechner, nicht im Internet.</p>
+</div>
+
+<div class="card">
+  <b>2. Einstellungen</b>
+  <p style="margin:.4rem 0"><b>Notenschlüssel</b> <span class="muted">(Prozent ab …; voreingestellt IHK, bitte an den Fachgruppenbeschluss anpassen)</span></p>
+  <div class="row" id="key"></div>
+  <p class="row" style="margin:.6rem 0 0"><span><b>Zeitraum</b> von <input type="date" id="from"> bis <input type="date" id="to"></span>
+    <label><input type="checkbox" id="inv6" checked> „ungültig“ zählt als Note 6</label>
+    <label>bei mehreren Versuchen: <select id="multi"><option value="last">letzter zählt</option><option value="best">bester zählt</option></select></label>
+    <span>Auffällig unter <input type="number" id="minmin" value="3"> Minuten</span></p>
+  <details><summary><b>Gewichtung der Lernchecks</b> (Standard 1; 0 = zählt nicht)</summary><div class="wt" id="wt"></div></details>
+  <p class="row" style="margin:.5rem 0 0"><span><b>Weitere Note</b> (z. B. Mitarbeit, Blätter) zählt <input type="number" id="extraw" value="0" min="0" max="100"> % der Gesamtnote</span></p>
+</div>
+
+<div class="tabs"><button class="on" data-tab="res">Einzelergebnisse</button><button data-tab="sum">Notenübersicht</button></div>
+<div id="out"></div>
+<div id="sheets"></div>
+</div>
+<div class="modal" id="vkm"><div class="box"><div id="vkbody"></div><div><button class="btn" id="vkprint">Karte drucken / PDF</button><button class="btn ghost" id="vkcopy">Link kopieren</button><button class="btn ghost" id="vkclose">Schließen</button></div></div></div>
+<script>/*QR*/</script>
+<script>/*CORE*/</script>
+<script>/*TESTS*/</script>
+<script>
+(function(){
+'use strict';
+const C=window.NaschCore, TESTS=window.NASCH_TESTS, BASE='https://'+'/*BASE*/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GR=['','sehr gut','gut','befriedigend','ausreichend','mangelhaft','ungenügend','ungültig'];
+const LS='nasch13:auswertung';
+let S={}; try{S=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+function norm(){S.key=S.key||[92,81,67,50,30]; S.talk=S.talk||{}; S.w=S.w||{}; S.extra=S.extra||{}; S.opt=S.opt||{}}
+norm();
+let tab='res', rows=[], vtalks=[];
+const order=Object.values(TESTS).sort((a,b)=>a.id.localeCompare(b.id,'de',{numeric:true}));
+function store(){S.inp=$('#inp').value;S.opt={from:$('#from').value,to:$('#to').value,inv6:$('#inv6').checked,multi:$('#multi').value,minmin:$('#minmin').value,extraw:$('#extraw').value};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function load(){
+  $('#inp').value=S.inp||'';
+  const o=S.opt; $('#from').value=o.from||''; $('#to').value=o.to||''; $('#inv6').checked=o.inv6!==false; $('#multi').value=o.multi||'last'; $('#minmin').value=o.minmin||3; $('#extraw').value=o.extraw||0;
+  $('#key').innerHTML=[1,2,3,4,5].map((g,i)=>`<label>${g} ab <input type="number" data-i="${i}" value="${S.key[i]}"> %</label>`).join('')+'<span class="muted">6 darunter</span>';
+  $('#wt').innerHTML=order.map(t=>`<label><span>${esc(t.id)} ${esc(t.title.replace('Lerncheck ',''))}</span><input type="number" step="0.5" min="0" data-w="${t.prefix}" value="${S.w[t.prefix]??1}"></label>`).join('');
+}
+load();
+$('#key').addEventListener('input',e=>{if(e.target.dataset.i!=null){S.key[+e.target.dataset.i]=+e.target.value;go()}});
+$('#wt').addEventListener('input',e=>{if(e.target.dataset.w){S.w[e.target.dataset.w]=+e.target.value;go()}});
+['#from','#to','#inv6','#multi','#minmin','#extraw'].forEach(s=>$(s).addEventListener('change',go));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()}));
+
+function grade(p){for(let i=0;i<5;i++)if(p>=S.key[i])return i+1;return 6}
+function correctAnswer(q,p){if(q.type==='mc')return q.correct;const f=new Function(...Object.keys(p.params),'return ('+q.answer+')');return Math.round(f(...Object.values(p.params)))}
+function answerText(q,p,a){if(a==null)return '— keine Antwort —';return q.type==='mc'?q.options[a]:String(a)}
+const HAS_KEY=Object.values(TESTS).some(t=>t.questions.some(q=>'correct' in q||'answer' in q));
+const pkey=n=>C.normName(n);
+function rk(r){return r.code}
+
+function parse(){
+  rows=[];vtalks=[];let klasse='';
+  const from=$('#from').value?new Date($('#from').value+'T00:00'):null, to=$('#to').value?new Date($('#to').value+'T23:59'):null;
+  $('#inp').value.split(/\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach((line,idx)=>{
+    const km=line.match(/^klasse\s*:\s*(.+)$/i); if(km){klasse=km[1].trim();return}
+    const m=line.match(/((?:[RV]-)?[A-Za-z]{2,5}-[0-9A-Za-z][0-9A-Za-z-]{6,})\s*$/);
+    const r={line,idx,name:'',flags:[],klasse};
+    if(!m){r.err='Kein Code gefunden';rows.push(r);return}
+    r.name=line.slice(0,m.index).replace(/[·;:,\t|]+\s*$/,'').trim();
+    const code=m[1].toUpperCase();
+    if(code.startsWith('R-')){r.err='Das ist ein Rückmeldecode, kein Ergebniscode';rows.push(r);return}
+    if(code.startsWith('V-')){try{vtalks.push(Object.assign(C.readTalk(code),{name:r.name,code,line}))}catch(e){r.err='Vortragscode: '+e.message;rows.push(r)}return}
+    try{
+      const d=C.readResult(TESTS,code); Object.assign(r,d); r.code=code;
+      const t=d.test; let pts=0;
+      r.items=d.paper.map((p,i)=>{const q=t.questions[p.qi];const ca=HAS_KEY?correctAnswer(q,p):null;const ok=HAS_KEY?(d.answers[i]!=null&&d.answers[i]===ca):C.isCorrect(t,p,d.answers[i]);if(ok)pts++;return{q,p,ok,given:d.answers[i],ca}});
+      r.pts=pts;r.n=d.paper.length;r.pct=Math.floor(100*pts/r.n+1e-9);
+      if(!r.name)r.flags.push('kein Name');
+      else if(C.nameHash(r.name)!==d.nameHash)r.flags.push('Name passt nicht zum Code');
+      if(d.leaves>0)r.flags.push('Seite '+d.leaves+'× verlassen');
+      if(d.minutes<+$('#minmin').value)r.flags.push('nur '+d.minutes+' Min.');
+      r.inRange=(!from||r.start>=from)&&(!to||r.start<=to);
+    }catch(e){r.err=e.message}
+    rows.push(r);
+  });
+  const seen={};rows.forEach(r=>{if(r.seed==null)return;const k=r.test.prefix+':'+r.seed;(seen[k]=seen[k]||[]).push(r)});
+  Object.values(seen).forEach(g=>{const names=new Set(g.map(x=>pkey(x.name)));if(names.size>1)g.forEach(r=>r.flags.push('gleiche Zufallsnummer wie '+g.filter(x=>x!==r).map(x=>x.name).join(', ')))});
+  rows.forEach(r=>{if(r.err||S.talk[rk(r)])return;if(C.talkDraw(r.test,{seed:r.seed,leaves:r.leaves,minutes:r.minutes}))S.talk[rk(r)]='offen'});
+  vtalks.forEach(v=>{
+    const r=rows.find(x=>!x.err&&x.test.prefix===v.prefix&&x.seed===v.seed&&x.nameHash===v.nameHash);
+    if(!r){rows.push({line:v.line,err:'Vortragscode ohne passenden Lerncheck-Code'});return}
+    S.talk[rk(r)]=v.checked>=Math.ceil(talkTotal(r)/2)?'ja':'nein'; r.vortrag=v;
+  });
+}
+function talkTopics(r){return C.talkPick(r.test,r.seed,r.items.map(x=>x.ok?null:x.q.tk))}
+function talkTotal(r){const tp=talkTopics(r);return tp?tp[0].k.slice(0,4).length+tp[1].k.slice(0,4).length:8}
+function shortName(n){const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0]+'.':p[0]}
+function vkUrl(r){const tp=talkTopics(r);return BASE+'vortrag#'+new URLSearchParams({p:r.test.prefix,t:tp[0].key,n:shortName(r.name),s:r.seed,h:r.nameHash}).toString()}
+function qrSvg(url){const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+function finalGrade(r){return S.talk[rk(r)]==='nein'?7:grade(r.pct)}
+function vkHtml(r){const tp=talkTopics(r),u=vkUrl(r);return `<div class="vk">${qrSvg(u)}<b>Vortragskarte · ${esc(r.test.title)}</b><p>${esc(r.name)}</p><p>Kurzvortrag 2 Minuten, die Lehrkraft fragt nichts.</p><p><b>Thema 1:</b> ${esc(tp[0].t)}<br><b>Thema 2:</b> ${esc(tp[1].t)}</p><p class="muted" style="clear:both">QR scannen oder Link öffnen. Die Lehrkraft bewertet auf dieser Seite, unterschreibt mit dem Finger und erzeugt den Vortragscode.</p><p class="mono">${esc(u)}</p></div>`}
+
+function renderRes(){
+  const sel=$('#ftest')?$('#ftest').value:'';
+  const list=rows.filter(r=>r.err||!sel||r.test.prefix===sel);
+  let h=`<div class="card"><div class="row"><b>Einzelergebnisse</b><span class="muted">(${list.length} Zeilen)</span><label>Lerncheck: <select id="ftest"><option value="">alle</option>${order.map(t=>`<option value="${t.prefix}"${t.prefix===sel?' selected':''}>${esc(t.id)} ${esc(t.title.replace('Lerncheck ',''))}</option>`).join('')}</select></label><button class="btn ghost small" id="csv">CSV speichern</button><button class="btn ghost small" id="print">Rückmeldezettel drucken</button><button class="btn ghost small" id="printvk">Ausgeloste Vortragskarten drucken</button></div>
+  <div class="scroll"><table id="restab"><tr><th>#</th><th>Name</th><th>Klasse</th><th>Test</th><th>Datum, Dauer</th><th>Punkte</th><th>%</th><th>Note</th><th>Hinweise</th><th>Kurzvortrag</th><th>Rückmeldecode</th></tr>`;
+  list.forEach((r,i)=>{
+    if(r.err){h+=`<tr><td>${i+1}</td><td colspan="10"><span class="flag">${esc(r.err)}</span> <span class="mono">${esc(r.line)}</span></td></tr>`;return}
+    const g=finalGrade(r), t=S.talk[rk(r)]||'';
+    const tp=t?talkTopics(r):null;
+    h+=`<tr${r.inRange?'':' style="opacity:.5"'}><td>${i+1}</td><td><b>${esc(r.name)}</b><details><summary>Antworten</summary>${r.items.map((x,j)=>`<div><span class="${x.ok?'ok':'no'}">${x.ok?'✓':'✗'}</span> ${j+1}. ${esc(C.fillText(x.q.q,x.p.params))}<br><span class="muted">gewählt: ${esc(answerText(x.q,x.p,x.given))}${x.ok||x.ca==null?'':' · richtig: '+esc(answerText(x.q,x.p,x.ca))}</span></div>`).join('')}</details>
+      ${tp?`<div class="talk"><b>Vortragskarte</b>: 1) ${esc(tp[0].t)} · 2) ${esc(tp[1].t)}<br><button class="btn small" data-vk="${esc(rk(r))}">Karte mit QR zeigen</button>${r.vortrag?`<br>Vortragscode: ${r.vortrag.checked} Kernpunkte, ${r.vortrag.date.toLocaleDateString('de-DE')}`:''}</div>`:''}</td>
+      <td>${esc(r.klasse)}</td><td>${esc(r.test.prefix)}</td><td>${r.start.toLocaleDateString('de-DE')} ${r.start.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}<br>${r.minutes} Min.${r.inRange?'':'<br><span class="muted">außerhalb Zeitraum</span>'}</td>
+      <td>${r.pts}/${r.n}</td><td>${r.pct}</td><td class="g${g}"><b>${g===7?'ungültig':g+' ('+GR[g]+')'}</b></td>
+      <td>${r.flags.map(f=>`<span class="flag">${esc(f)}</span>`).join(' ')}</td>
+      <td><select data-talk="${esc(rk(r))}"><option value="">–</option><option value="offen"${t==='offen'?' selected':''}>ausgelost</option><option value="ja"${t==='ja'?' selected':''}>bestätigt</option><option value="nein"${t==='nein'?' selected':''}>nicht bestätigt</option></select></td>
+      <td class="mono">${esc(r.fb)}</td></tr>`;
+  });
+  h+='</table></div><p class="muted">„Nicht bestätigt“ im Kurzvortrag macht das Ergebnis ungültig. Vortragscodes (V-…) einfach in Feld 1 einfügen, dann wird der Status automatisch gesetzt. Den Rückmeldecode schickst du der Person über IServ; sie sieht damit ✓/✗ und was sie nacharbeiten soll, aber keine Lösungen.</p></div>';
+  $('#out').innerHTML=h;
+  $('#ftest').addEventListener('change',render);
+  $('#out').querySelectorAll('[data-talk]').forEach(s=>s.addEventListener('change',()=>{S.talk[s.dataset.talk]=s.value;store();render()}));
+  $('#out').querySelectorAll('[data-vk]').forEach(b=>b.addEventListener('click',()=>openVk(rows.find(r=>rk(r)===b.dataset.vk))));
+  $('#csv').addEventListener('click',()=>dl('lerncheck-ergebnisse.csv',resLines()));$('#print').addEventListener('click',printSheets);$('#printvk').addEventListener('click',printVks);
+}
+function finish(){rows.forEach(r=>{if(r.err)return;r.g=finalGrade(r);r.fb=C.makeFeedback(r.test,{seed:r.seed,nameHash:r.nameHash,correct:r.items.map(x=>x.ok),percent:r.pct,grade:r.g})})}
+function people(){
+  const P={};
+  rows.filter(r=>!r.err&&r.inRange).forEach(r=>{
+    const k=pkey(r.name)||'(ohne Name)';const p=P[k]=P[k]||{name:r.name,klasse:r.klasse,t:{}};
+    if(r.klasse)p.klasse=r.klasse;
+    const prev=p.t[r.test.prefix];const g=finalGrade(r);
+    const better=!prev||($('#multi').value==='best'?(g<prev.g):(r.start>prev.r.start));
+    if(better)p.t[r.test.prefix]={g,r,n:(prev?prev.n:0)+1};else prev.n++;
+  });
+  const xw=Math.min(100,Math.max(0,+$('#extraw').value||0))/100;
+  Object.entries(P).forEach(([k,p])=>{
+    let s=0,w=0;Object.entries(p.t).forEach(([pre,x])=>{const wt=S.w[pre]??1;if(!wt)return;let g=x.g;if(g===7){if(!$('#inv6').checked)return;g=6}s+=g*wt;w+=wt});
+    p.lc=w?s/w:null;const ex=parseFloat(String(S.extra[k]||'').replace(',','.'));p.ex=isNaN(ex)?null:ex;
+    p.avg=p.lc==null?p.ex:(p.ex!=null&&xw?p.lc*(1-xw)+p.ex*xw:p.lc);p.key=k;
+  });
+  return Object.values(P).sort((a,b)=>(a.klasse||'').localeCompare(b.klasse||'')||a.name.localeCompare(b.name,'de'));
+}
+const f2=x=>x==null?'':x.toFixed(2).replace('.',',');
+function usedTests(P){return order.filter(t=>P.some(p=>p.t[t.prefix]))}
+function sumLines(){
+  const P=people(),used=usedTests(P);
+  const head=['Name','Klasse',...used.map(t=>t.id+' '+t.title.replace('Lerncheck ','')),'Ø Lernchecks','Weitere Note','Ø gesamt','Note','fehlt'];
+  return [head].concat(P.map(p=>[p.name,p.klasse,...used.map(t=>{const x=p.t[t.prefix];return x?(x.g===7?'ungültig':x.g):''}),f2(p.lc),S.extra[p.key]||'',f2(p.avg),p.avg?Math.round(p.avg):'',used.filter(t=>!p.t[t.prefix]).map(t=>t.id).join(' ')]));
+}
+function resLines(){
+  return [['Name','Klasse','Test','Datum','Dauer (Min.)','Punkte','von','Prozent','Note','Kurzvortrag','Hinweise','Code','Rückmeldecode']].concat(rows.filter(r=>!r.err).map(r=>[r.name,r.klasse,r.test.prefix,r.start.toLocaleString('de-DE'),r.minutes,r.pts,r.n,r.pct,r.g===7?'ungültig':r.g,{offen:'ausgelost',ja:'bestätigt',nein:'nicht bestätigt'}[S.talk[rk(r)]]||'',r.flags.join(' / '),r.code,r.fb]));
+}
+function renderSum(){
+  const P=people(), used=usedTests(P);
+  const fr=$('#from').value,to=$('#to').value;
+  let h=`<div class="card"><div class="row"><b>Notenübersicht</b><span class="muted">${fr||to?'Zeitraum '+(fr||'…')+' bis '+(to||'…'):'ganzes Schuljahr'} · ${P.length} Personen</span><button class="btn ghost small" id="csvsum">Notenübersicht als CSV</button><button class="btn ghost small" id="printsum">Drucken / PDF</button></div>
+  <div class="scroll"><table id="sumtab"><tr><th>Name</th><th>Klasse</th>${used.map(t=>`<th title="${esc(t.title)}">${esc(t.id)}<br><span class="muted">${esc(t.title.replace('Lerncheck ','').slice(0,18))}</span></th>`).join('')}<th>Ø Lernchecks</th><th>Weitere Note</th><th>Ø gesamt</th><th>Note</th><th>fehlt</th></tr>`;
+  P.forEach(p=>{
+    const miss=used.filter(t=>!p.t[t.prefix]).map(t=>t.id);
+    h+=`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.klasse)}</td>${used.map(t=>{const x=p.t[t.prefix];return x?`<td class="g${x.g}">${x.g===7?'ung.':x.g}${x.n>1?` <span class="muted">(${x.n}×)</span>`:''}${S.talk[rk(x.r)]==='ja'?' <span class="ok" title="Kurzvortrag bestätigt">✓V</span>':''}</td>`:'<td class="muted">–</td>'}).join('')}
+      <td>${f2(p.lc)}</td><td><input type="text" size="4" data-ex="${esc(p.key)}" value="${esc(S.extra[p.key]||'')}"></td><td><b>${f2(p.avg)}</b></td><td class="g${p.avg?Math.round(p.avg):''}"><b>${p.avg?Math.round(p.avg)+' ('+GR[Math.round(p.avg)]+')':''}</b></td><td class="muted">${miss.join(', ')}</td></tr>`;
+  });
+  h+=`</table></div><p class="muted">Gewichteter Durchschnitt der Lernchecknoten im Zeitraum (Gewichte unter 2). „Weitere Note“ (z. B. Mitarbeit) fließt mit dem eingestellten Prozentsatz ein. Die Note ist ein Vorschlag; die pädagogische Gesamtbewertung bleibt bei dir.</p></div>`;
+  $('#out').innerHTML=h;
+  $('#out').querySelectorAll('[data-ex]').forEach(i=>i.addEventListener('change',()=>{S.extra[i.dataset.ex]=i.value;store();render()}));
+  $('#csvsum').addEventListener('click',()=>dl('notenuebersicht.csv',sumLines()));
+  $('#printsum').addEventListener('click',()=>{$('#sheets').innerHTML='<div class="sheet"><b>Notenübersicht</b> · '+esc(fr||'')+' – '+esc(to||'')+'<br><br>'+$('#sumtab').outerHTML.replace(/<input[^>]*value="([^"]*)"[^>]*>/g,'$1')+'</div>';window.print()});
+}
+function render(){if(!rows.length){$('#out').innerHTML='<div class="card muted">Noch keine Codes ausgewertet.</div>';return}finish();tab==='sum'?renderSum():renderRes()}
+function go(){store();parse();render()}
+function csvText(lines){return '﻿'+lines.map(l=>l.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+function dl(name,lines){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText(lines)],{type:'text/csv'}));a.download=name;a.click()}
+function printSheets(){
+  const sel=$('#ftest').value;
+  $('#sheets').innerHTML=rows.filter(r=>!r.err&&(!sel||r.test.prefix===sel)).map(r=>`<div class="sheet"><b>Rückmeldung ${esc(r.test.title)}</b> · ${esc(r.name)} · ${r.start.toLocaleDateString('de-DE')}<p style="font-size:1.2rem"><b>${r.pct} %</b> · Note: <b>${r.g===7?'ungültig':r.g+' ('+GR[r.g]+')'}</b></p>${r.items.map((x,j)=>`<div>${x.ok?'✓':'✗'} ${j+1}. ${esc(C.fillText(x.q.q,x.p.params))}${x.ok?'':'<br>&nbsp;&nbsp;&nbsp;Nacharbeiten: '+esc(x.q.ref)}</div>`).join('')}<p class="mono">Rückmeldecode: ${esc(r.fb)}</p><p class="muted">Nachhaltige Schülerfirma 13 der BBS II Wolfsburg · BBS II Wolfsburg Berufsbildende Schulen</p></div>`).join('');
+  window.print();
+}
+function printVks(){const l=rows.filter(r=>!r.err&&S.talk[rk(r)]==='offen'&&talkTopics(r));if(!l.length){alert('Keine offenen Kurzvorträge.');return}$('#sheets').innerHTML=l.map(r=>'<div class="vkprint">'+vkHtml(r)+'</div>').join('');window.print()}
+let cur=null;
+function openVk(r){cur=r;$('#vkbody').innerHTML=vkHtml(r);$('#vkcopy').textContent='Link kopieren';$('#vkm').classList.add('on')}
+$('#vkclose').addEventListener('click',()=>$('#vkm').classList.remove('on'));
+$('#vkcopy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(vkUrl(cur));$('#vkcopy').textContent='Kopiert ✓'});
+$('#vkprint').addEventListener('click',()=>{$('#sheets').innerHTML='<div class="vkprint">'+vkHtml(cur)+'</div>';$('#vkm').classList.remove('on');window.print()});
+$('#run').addEventListener('click',go);
+function draw(n){
+  parse();
+  const sel=$('#ftest')?$('#ftest').value:'';
+  const ok=rows.filter(r=>!r.err&&r.inRange&&(!sel||r.test.prefix===sel)&&talkTopics(r));
+  const drawn=[];
+  ok.filter(r=>r.flags.length).forEach(r=>{if(!S.talk[rk(r)]){S.talk[rk(r)]='offen';drawn.push(r)}});
+  const pool=ok.filter(r=>!S.talk[rk(r)]);
+  for(let k=0;k<n&&pool.length;k++){const i=Math.floor(Math.random()*pool.length);S.talk[rk(pool[i])]='offen';drawn.push(pool[i]);pool.splice(i,1)}
+  tab='res';store();render();return drawn;
+}
+$('#draw').addEventListener('click',()=>draw(3));
+$('#backup').addEventListener('click',()=>{store();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='nasch13-auswertung-sicherung-'+new Date().toISOString().slice(0,10)+'.json';a.click()});
+function setState(obj){S=obj||{};norm();load()}
+$('#restore').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{setState(JSON.parse(t));go()}catch(err){alert('Datei ist keine gültige Sicherung.')}})});
+// Schnittstelle für automatische Auswertung (auswerten.py)
+window.NASCH_API={
+  run(state,codes){setState(state);if(codes!=null)$('#inp').value=codes;go();return true},
+  draw(n){return draw(n).map(r=>({name:r.name,test:r.test.title,url:vkUrl(r)}))},
+  state(){store();return S},
+  results:()=>csvText(resLines()),
+  summary:()=>csvText(sumLines()),
+  errors:()=>rows.filter(r=>r.err).map(r=>r.err+': '+r.line),
+  flags:()=>rows.filter(r=>!r.err&&r.flags.length).map(r=>r.name+' ('+r.test.prefix+'): '+r.flags.join(', ')),
+  open:()=>rows.filter(r=>!r.err&&S.talk[rk(r)]==='offen').map(r=>({name:r.name,test:r.test.title,url:vkUrl(r)}))
+};
+if($('#inp').value.trim()){parse();render()}else render();
+})();
+</script>
+</body></html>
