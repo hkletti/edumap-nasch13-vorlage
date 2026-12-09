@@ -38,5 +38,8 @@
  "kontakt": "**NAME**: Fach und Bildungsgang",
  "schueler_map": "",
  "bg_lang": "Berufsfachschule Hauswirtschaft (1-jährig)",
- "dark": "#334155"
+ "dark": "#334155",
+ "liga_api": "https://kletti.uber.space/liga/liga.php",
+ "jedi": ["Herr Schlüter", "Herr Kletti"],
+ "jedi_rang": "Großkirsch-Jedi"
 }

@@ -520,6 +520,16 @@ def build_notenbuch():
     (SITE / 'notenbuch.html').write_text(page, encoding='utf-8')
 
 
+def set_liga():
+    """Liga-Adresse, feste Plätze und Rang aus config.json oben in site/assets/kirsche.js eintragen."""
+    f = SITE / 'assets' / 'kirsche.js'
+    s = f.read_text(encoding='utf-8')
+    s = re.sub(r"^  var API = '[^']*';", "  var API = " + json.dumps(CFG.get('liga_api', '')).replace('"', "'") + ";", s, count=1, flags=re.M)
+    s = re.sub(r"^  var JEDI = \[[^\]]*\];", "  var JEDI = " + json.dumps(CFG.get('jedi', []), ensure_ascii=False).replace('"', "'") + ";", s, count=1, flags=re.M)
+    s = re.sub(r"^  var JEDI_RANG = '[^']*';", "  var JEDI_RANG = " + json.dumps(CFG.get('jedi_rang', 'Großkirsch-Jedi'), ensure_ascii=False).replace('"', "'") + ";", s, count=1, flags=re.M)
+    f.write_text(s, encoding='utf-8')
+
+
 def main():
     (SITE / 'assets').mkdir(parents=True, exist_ok=True)
     (SITE / 'assets' / 'core.js').write_text((SRC / 'core.js').read_text(encoding='utf-8'), encoding='utf-8')
@@ -537,6 +547,7 @@ def main():
     build_vortrag()
     build_teacher(tests)
     build_notenbuch()
+    set_liga()
     (SITE / '.nojekyll').write_text('')
     print('ok:', [i[0] for i in items])
 

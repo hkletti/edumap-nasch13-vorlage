@@ -3,7 +3,10 @@
    Hochladen z. B. nach https://<deine-domain>/nasch13/liga.php (PHP 7.4 oder neuer).
    Daneben legt das Skript selbst die Datei liga-daten.json an (Ordner muss beschreibbar sein).
    Gespeichert werden nur: Spitzname (als Nummern), Fach, Spiel, Punkte. Keine IP-Adressen. */
-header('Access-Control-Allow-Origin: https://DEIN-NAME.github.io');
+// Seiten, die mitspielen dürfen (je Lehrkraft ihre GitHub-Pages-Adresse)
+$SEITEN = ['https://DEIN-NAME.github.io'];
+$o = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
+if (in_array($o, $SEITEN, true)) { header('Access-Control-Allow-Origin: ' . $o); header('Vary: Origin'); }
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
