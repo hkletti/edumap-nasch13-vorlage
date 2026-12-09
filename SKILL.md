@@ -22,7 +22,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 2. Welches Lehrbuch haben die Lernenden (Titel, Verlag, Jahr)? Welche Themen/Einheiten kommen im Halbjahr dran (oder: Rahmenrichtlinien nehmen)?
 3. Zu wem gehen die Lernenden für den Kurzvortrag („zu Herrn/Frau …“)? Gibt es eine zweite Lehrkraft im Fach?
 4. GitHub-Benutzername der Lehrkraft (für die Web-Adresse `https://<name>.github.io/<repo>/`).
-5. Soll die Kirsch-Arcade (versteckte Mini-Spiele) dabei sein? Standard: ja.
+5. Soll die Kirsch-Arcade (versteckte Mini-Spiele) dabei sein? Standard: ja. Gibt es einen Webspace mit PHP für eine gemeinsame Liga? Sollen Lehrkräfte fest oben stehen? Standard: nein.
 
 ## Was zum System gehört
 
@@ -36,7 +36,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 | IServ-Aufgabe je Lerncheck | Lernende geben nur den Code ab | IServ der Schule |
 | Notenbuch (`notenbuch.html`) | Lehrkraft | GitHub Pages, Daten nur im Browser |
 | Datei fürs Notenprogramm der BBS II | Lehrkraft | Export aus dem Notenbuch |
-| Kirsch-Arcade + Bestenliste | Lernende (freiwillig, keine Note) | in den Blättern versteckt |
+| Kirsch-Arcade + Bestenliste | Lernende (freiwillig, keine Note) | in den Blättern versteckt, Liga optional auf eigenem Webspace |
 
 ## Grundregeln des Systems (nicht ändern)
 
@@ -53,7 +53,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** https://github.com/hkletti/edumap-nasch13-vorlage → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
 2. Im öffentlichen Repo: **Settings → Pages → Branch: main, Ordner / (root) → Save**. Nach 1–2 Minuten ist die Seite unter `https://<name>.github.io/<repo>/` online. Nach jedem Bau kopiert Claude den Inhalt von `site/` aus den Quellen in das öffentliche Repo (nie `src/` oder `lehrkraft/`). Das README der Vorlage beschreibt alle Felder und Befehle.
 3. Claude muss beide Repos lesen und schreiben dürfen (in Claude: GitHub verbinden, beide Repositories zum Projekt hinzufügen).
-4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17).
+4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17), optional `liga_api` und `jedi`.
 5. **Quellen privat halten:** `src/` enthält die Antworten im Klartext und bleibt im privaten Quellen-Repo. Ordner `lehrkraft/` (Auswertung mit Lösungen) nie hochladen.
 
 ## 2. Inhalte schreiben
@@ -77,7 +77,7 @@ Länge: Lerncheck 12 Fragen (BES: 8), 15 Minuten (BES: 10). Blätter so, dass si
 
 ```
 cd /tmp && python3 -I <ordner>/src/gen/run.py      # Generatoren → src/content/
-python3 -I <ordner>/src/build.py                    # src/content → site/
+python3 -I <ordner>/src/build.py                    # src/content → site/ (auch Liga-Einstellungen in kirsche.js)
 python3 -I <ordner>/src/edumap.py                   # → edumap/<repo>.json
 node <ordner>/src/verstecke.js                      # Kirsch-Verstecke → src/verstecke.json
 python3 -I <ordner>/src/edumap_lehrkraft.py         # → edumap/lehrkraft-<repo>.json
