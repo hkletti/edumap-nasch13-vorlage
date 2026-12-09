@@ -50,7 +50,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 
 ## 1. Einrichten (einmalig)
 
-1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** (GitHub-Repo „edumap-nasch13-vorlage“; den Link gibt die Lehrkraft, die diesen Skill geteilt hat) → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
+1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** https://github.com/hkletti/edumap-nasch13-vorlage → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
 2. Im öffentlichen Repo: **Settings → Pages → Branch: main, Ordner / (root) → Save**. Nach 1–2 Minuten ist die Seite unter `https://<name>.github.io/<repo>/` online. Nach jedem Bau kopiert Claude den Inhalt von `site/` aus den Quellen in das öffentliche Repo (nie `src/` oder `lehrkraft/`). Das README der Vorlage beschreibt alle Felder und Befehle.
 3. Claude muss beide Repos lesen und schreiben dürfen (in Claude: GitHub verbinden, beide Repositories zum Projekt hinzufügen).
 4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17).
@@ -94,7 +94,7 @@ Prüfen vor jedem Veröffentlichen (Playwright ist im Claude-Container da; einen
 - keine Lösung im Klartext in `site/` (nach `data-ans` und Antworttexten suchen)
 - alle Links erreichbar
 
-Dann `site/` committen und pushen (Branch + Pull Request, Merge erst nach Okay der Lehrkraft).
+Dann die Quellen im privaten Repo committen und den Inhalt von `site/` ins öffentliche Repo kopieren (jeweils Branch + Pull Request, Merge erst nach Okay der Lehrkraft).
 
 ## 4. Lerncheck mit Sofort-Note und Kurzvortrag
 
