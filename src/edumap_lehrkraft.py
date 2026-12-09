@@ -72,7 +72,7 @@ kirsche = box('🍒 Kirsch-Arcade: Spiele, Liga, Witze', f"""**Was ist das?** Au
 
 **Zählt nie für die Note.** Lernchecks, Notenbuch und Vortragskarte haben keine Spiele.
 
-🏆 **Großkirschig-Liga:** Bestenliste mit Spitznamen wie „Flinke Giraffe 42“, keine echten Namen. Ohne eigenen Webspace zählen die Punkte je Gerät.
+🏆 **Großkirschig-Liga:** Bestenliste mit Spitznamen wie „Flinke Giraffe 42“, keine echten Namen. {'Die Liste ist gemeinsam für alle Geräte.' if C.get('liga_api') else 'Ohne eigenen Webspace zählen die Punkte je Gerät.'}{(' Ganz oben stehen fest ' + ' und '.join(C['jedi']) + ' als „' + C.get('jedi_rang', 'Großkirsch-Jedi') + '“ – unschlagbar.') if C.get('jedi') else ''}
 {k('🏆 Liga ansehen', B + 'bestenliste.html')}
 
 **Die witzigen Sachen:**

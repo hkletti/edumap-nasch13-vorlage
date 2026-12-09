@@ -62,6 +62,8 @@ extras/liga.php          optional: gemeinsame Bestenliste auf eigenem Webspace (
 | `iserv_base` | IServ-Adresse bis `/exercise/show/` | |
 | `units`, `pages` | Einheiten und Buchseiten je Einheit | |
 | `schueler_map`, `lehrkraefte`, `kontakt` | für die Lehrkraft-Map | |
+| `liga_api` | Adresse der eigenen `liga.php` (leer = Bestenliste nur je Gerät) | `https://<name>.uber.space/liga/liga.php` |
+| `jedi`, `jedi_rang` | feste, unschlagbare Plätze ganz oben in der Liga (leer = keine) und ihr Rang | `["Frau Muster"]`, `Großkirsch-Jedi` |
 
 ## Bauen
 
@@ -87,4 +89,12 @@ Beim ersten Mal genau hinschauen. Ausweg, falls der Import nicht klappt: Lernche
 
 ## Bestenliste (optional)
 
-Ohne Server zählt die Großkirschig-Liga je Gerät. Für eine gemeinsame Liste `extras/liga.php` auf einen Webspace mit PHP laden, darin die eigene github.io-Adresse und die Fachnamen eintragen und die Adresse des Skripts in `site/assets/kirsche.js` bei `API` eintragen.
+Ohne Server zählt die Großkirschig-Liga je Gerät. Für eine gemeinsame Liste aller Geräte:
+
+1. Einen Webspace mit PHP 7.4 oder neuer nehmen (z. B. Uberspace oder den Webspace der Schule).
+2. In `extras/liga.php` die Zeile `Access-Control-Allow-Origin` auf die eigene Adresse `https://<github-name>.github.io` setzen und in `$FAECHER` die eigenen Fachnamen eintragen (genau wie `fach_name`).
+3. `liga.php` in einen eigenen Ordner hochladen, z. B. `…/liga/liga.php`. Der Ordner muss beschreibbar sein: das Skript legt daneben `liga-daten.json` an.
+4. Die Adresse in `src/config.json` bei `liga_api` eintragen und neu bauen. `build.py` schreibt sie oben in `site/assets/kirsche.js`.
+5. Prüfen: `bestenliste.html` zeigt „Alle Fächer, alle Klassen, alle Geräte“.
+
+Gespeichert werden nur Spitzname (als Nummern), Fach, Spiel und Punkte, keine IP-Adressen, je Spitzname und Spiel nur der Bestwert. Mit `jedi` lassen sich Lehrkräfte als feste, unschlagbare Plätze ganz oben eintragen (Punkte knapp über der besten Schülerpunktzahl); leer lassen, wenn das nicht gewünscht ist.
