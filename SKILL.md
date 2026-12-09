@@ -22,7 +22,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 2. Welches Lehrbuch haben die Lernenden (Titel, Verlag, Jahr)? Welche Themen/Einheiten kommen im Halbjahr dran (oder: Rahmenrichtlinien nehmen)?
 3. Zu wem gehen die Lernenden für den Kurzvortrag („zu Herrn/Frau …“)? Gibt es eine zweite Lehrkraft im Fach?
 4. GitHub-Benutzername der Lehrkraft (für die Web-Adresse `https://<name>.github.io/<repo>/`).
-5. Soll die Kirsch-Arcade (versteckte Mini-Spiele) dabei sein? Standard: ja. Gibt es einen Webspace mit PHP für eine gemeinsame Liga? Sollen Lehrkräfte fest oben stehen? Standard: nein.
+5. Soll die Kirsch-Arcade (versteckte Mini-Spiele) dabei sein? Standard: ja. Die Bestenliste läuft über die gemeinsame NaSch13-Liga (Standard, siehe Abschnitt 10).
 
 ## Was zum System gehört
 
@@ -36,7 +36,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 | IServ-Aufgabe je Lerncheck | Lernende geben nur den Code ab | IServ der Schule |
 | Notenbuch (`notenbuch.html`) | Lehrkraft | GitHub Pages, Daten nur im Browser |
 | Datei fürs Notenprogramm der BBS II | Lehrkraft | Export aus dem Notenbuch |
-| Kirsch-Arcade + Bestenliste | Lernende (freiwillig, keine Note) | in den Blättern versteckt, Liga optional auf eigenem Webspace |
+| Kirsch-Arcade + Bestenliste | Lernende (freiwillig, keine Note) | in den Blättern versteckt, gemeinsame NaSch13-Liga |
 
 ## Grundregeln des Systems (nicht ändern)
 
@@ -53,7 +53,7 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 1. **Zwei Repositories** (die Quellen enthalten Lösungen, die Seiten sind öffentlich): Die Lehrkraft öffnet die **Vorlage** https://github.com/hkletti/edumap-nasch13-vorlage → **Use this template → Create a new repository** → Name `nasch13-<bildungsgang>-<fach>-quellen`, z. B. `nasch13-bfs-hw-deutsch-quellen`, **Private**. Dann **+ → New repository** → `nasch13-bfs-hw-deutsch`, **Public**, mit README.
 2. Im öffentlichen Repo: **Settings → Pages → Branch: main, Ordner / (root) → Save**. Nach 1–2 Minuten ist die Seite unter `https://<name>.github.io/<repo>/` online. Nach jedem Bau kopiert Claude den Inhalt von `site/` aus den Quellen in das öffentliche Repo (nie `src/` oder `lehrkraft/`). Das README der Vorlage beschreibt alle Felder und Befehle.
 3. Claude muss beide Repos lesen und schreiben dürfen (in Claude: GitHub verbinden, beide Repositories zum Projekt hinzufügen).
-4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17), optional `liga_api` und `jedi`.
+4. In `src/config.json` eintragen (Details im README der Vorlage): Kürzel `pfx` (2 Kleinbuchstaben, z. B. `de`) und `codepfx` (z. B. `DE`), Repo- und GitHub-Name, Fach, Bildungsgang, Klasse, Titel, Lehrbuch, Einheiten mit Buchseiten, Vortragslänge (60 oder 120 Sekunden), Lerncheck-Minuten, helle Fachfarbe, Modus (`bfs` = 3 Blätter je Einheit + Sprint-Blatt, `be` = 2 Blätter, `bes` = 1 Blatt + einfacher Plan + Mini-Lerncheck), zu wem der Kurzvortrag geht, Los-Quote (17). `liga_api` und `jedi` so lassen (gemeinsame Liga).
 5. **Quellen privat halten:** `src/` enthält die Antworten im Klartext und bleibt im privaten Quellen-Repo. Ordner `lehrkraft/` (Auswertung mit Lösungen) nie hochladen.
 
 ## 2. Inhalte schreiben
@@ -162,8 +162,8 @@ Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg
 - Je Blatt ist ein Emoji (fest aus der Blatt-ID gewählt) ein Versteck: **3× antippen** startet ein Mini-Spiel (Kirschfall, Kirschschlange, Wurmfeld). Toasts wie „Großkirschiger Move!“ nach richtigen Antworten, Bonusfrage „🐬 Für Neugierige“ auf etwa jedem dritten Blatt, „42“ in ein Textfeld tippen löst einen Gag aus.
 - Sprache: „großkirschig“ = groß gedacht und funktioniert, „kleinkirschig“ = kleinkariert. Ernst wie Fachbegriffe einstreuen.
 - **Bestenliste** `bestenliste.html`: Spitznamen aus „Adjektiv + Tier + Zahl“ (keine Freitexte, keine echten Namen). Ohne Server zählt die Liste je Gerät.
-- **Gemeinsame Liga (im Echtbetrieb erprobt):** `extras/liga.php` (eine Datei, PHP 7.4 oder neuer) auf einen Webspace der Lehrkraft laden, z. B. in einen eigenen Ordner `…/liga/`. Vorher darin `Access-Control-Allow-Origin` auf `https://<github-name>.github.io` und `$FAECHER` auf die eigenen Fachnamen setzen. Das Skript legt daneben `liga-daten.json` an (Ordner beschreibbar), speichert nur Spitzname als Nummern, Fach, Spiel, Punkte, je Spitzname und Spiel den Bestwert. Adresse in `config.json` bei `liga_api` eintragen, neu bauen (`build.py` schreibt sie oben in `kirsche.js`). Prüfen: Liga zeigt „Alle Fächer, alle Klassen, alle Geräte“. Hochladen auf fremde Server nur mit Okay der Lehrkraft; nichts anderes auf dem Webspace anfassen.
-- **Feste Plätze für Lehrkräfte (optional):** `jedi` in `config.json` (z. B. `["Frau Muster"]`) setzt diese Namen unschlagbar ganz oben in jede Wertung, Rang `jedi_rang` (Standard „Großkirsch-Jedi“), Punkte knapp über der besten Schülerpunktzahl. Standard leer; nur auf ausdrücklichen Wunsch der Lehrkraft füllen.
+- **Gemeinsame NaSch13-Liga (Standard, im Echtbetrieb erprobt):** Alle Lehrkräfte der BBS II nutzen eine Liga auf Herrn Klettis Webspace. Die Vorlage hat sie schon eingestellt: `liga_api` = `https://kletti.uber.space/liga/liga.php`, `jedi` = `["Herr Schlüter", "Herr Kletti"]` (feste, unschlagbare Plätze ganz oben, Rang „Großkirsch-Jedi“). Diese Werte nicht ändern, sonst zeigen die Seiten verschiedene Listen. Einmalig nötig: Herr Kletti schaltet die Seiten-Adresse der neuen Lehrkraft (`https://<github-name>.github.io`) und ihre Fachnamen (genau wie `fach_name`) in seiner `liga.php` frei (`$SEITEN`, `$FAECHER`). Sag der Lehrkraft, dass sie ihm beides schickt. Bis dahin zählen die Punkte nur je Gerät, sonst funktioniert alles. Prüfen danach: Liga zeigt „Alle Fächer, alle Klassen, alle Geräte“.
+- **Eigene Liga (nur auf Wunsch):** `extras/liga.php` (eine Datei, PHP 7.4 oder neuer) auf einen eigenen Webspace laden, darin `$SEITEN` und `$FAECHER` setzen, Adresse bei `liga_api` eintragen, `jedi` anpassen oder leeren, neu bauen. `liga_api` leer = Liste nur je Gerät. Hochladen auf fremde Server nur mit Okay der Lehrkraft; nichts anderes auf dem Webspace anfassen.
 - Die Lehrkraft-Map erklärt Verstecke, Spiele und Liga, die Schüler-Map hat nur die Box „🏆 Großkirschig-Liga“.
 
 ## 11. Fallstricke

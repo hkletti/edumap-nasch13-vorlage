@@ -62,8 +62,8 @@ extras/liga.php          optional: gemeinsame Bestenliste auf eigenem Webspace (
 | `iserv_base` | IServ-Adresse bis `/exercise/show/` | |
 | `units`, `pages` | Einheiten und Buchseiten je Einheit | |
 | `schueler_map`, `lehrkraefte`, `kontakt` | für die Lehrkraft-Map | |
-| `liga_api` | Adresse der eigenen `liga.php` (leer = Bestenliste nur je Gerät) | `https://<name>.uber.space/liga/liga.php` |
-| `jedi`, `jedi_rang` | feste, unschlagbare Plätze ganz oben in der Liga (leer = keine) und ihr Rang | `["Frau Muster"]`, `Großkirsch-Jedi` |
+| `liga_api` | Adresse der Liga. Standard: die gemeinsame NaSch13-Liga der BBS II. Leer = Bestenliste nur je Gerät | `https://kletti.uber.space/liga/liga.php` |
+| `jedi`, `jedi_rang` | feste, unschlagbare Plätze ganz oben in der Liga und ihr Rang. In der gemeinsamen NaSch13-Liga überall gleich lassen | `["Herr Schlüter", "Herr Kletti"]`, `Großkirsch-Jedi` |
 
 ## Bauen
 
@@ -87,14 +87,16 @@ Die Beispiel-Einheit vor dem Echtbetrieb ersetzen (`u1.py` umschreiben, `units`/
 
 Beim ersten Mal genau hinschauen. Ausweg, falls der Import nicht klappt: Lernchecks als eine Klausur „Lernchecks“ mit 100 Punkten eintragen, Ø % als Punkte.
 
-## Bestenliste (optional)
+## Bestenliste
 
-Ohne Server zählt die Großkirschig-Liga je Gerät. Für eine gemeinsame Liste aller Geräte:
+Standard ist die **gemeinsame NaSch13-Liga** der BBS II Wolfsburg: alle Fächer und Lehrkräfte auf einer Liste, mit Herrn Schlüter und Herrn Kletti als feste Plätze oben. Damit die eigenen Seiten dort Punkte eintragen dürfen, muss Herr Kletti die eigene Seiten-Adresse `https://<github-name>.github.io` und die eigenen Fachnamen (genau wie `fach_name`) einmal in seiner Liga freischalten. Bis dahin zählen die Punkte nur je Gerät, sonst ändert sich nichts.
+
+Nur auf Wunsch einer Lehrkraft: Soll es nicht die gemeinsame Liste sein, `liga_api` leer lassen (nur je Gerät) oder eine eigene Liga betreiben:
 
 1. Einen Webspace mit PHP 7.4 oder neuer nehmen (z. B. Uberspace oder den Webspace der Schule).
-2. In `extras/liga.php` die Zeile `Access-Control-Allow-Origin` auf die eigene Adresse `https://<github-name>.github.io` setzen und in `$FAECHER` die eigenen Fachnamen eintragen (genau wie `fach_name`).
+2. In `extras/liga.php` bei `$SEITEN` die eigene Adresse `https://<github-name>.github.io` eintragen und in `$FAECHER` die eigenen Fachnamen eintragen (genau wie `fach_name`).
 3. `liga.php` in einen eigenen Ordner hochladen, z. B. `…/liga/liga.php`. Der Ordner muss beschreibbar sein: das Skript legt daneben `liga-daten.json` an.
 4. Die Adresse in `src/config.json` bei `liga_api` eintragen und neu bauen. `build.py` schreibt sie oben in `site/assets/kirsche.js`.
 5. Prüfen: `bestenliste.html` zeigt „Alle Fächer, alle Klassen, alle Geräte“.
 
-Gespeichert werden nur Spitzname (als Nummern), Fach, Spiel und Punkte, keine IP-Adressen, je Spitzname und Spiel nur der Bestwert. Mit `jedi` lassen sich Lehrkräfte als feste, unschlagbare Plätze ganz oben eintragen (Punkte knapp über der besten Schülerpunktzahl); leer lassen, wenn das nicht gewünscht ist.
+Gespeichert werden nur Spitzname (als Nummern), Fach, Spiel und Punkte, keine IP-Adressen, je Spitzname und Spiel nur der Bestwert. Mit `jedi` lassen sich Lehrkräfte als feste, unschlagbare Plätze ganz oben eintragen (Punkte knapp über der besten Schülerpunktzahl); bei einer eigenen Liga anpassen oder leer lassen.

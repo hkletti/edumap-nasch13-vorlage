@@ -6,6 +6,7 @@ const base = `https://${cfg.owner.toLowerCase()}.github.io/`;
 async function route(page) {
   await page.route('**/*', (r) => {
     const u = new URL(r.request().url());
+    if (cfg.liga_api && u.href.split('?')[0] === cfg.liga_api) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"gesamt":[],"fall":[],"schlange":[],"feld":[]}' });
     if (!u.href.startsWith(base)) return r.fulfill({ status: 404, body: '' });
     const p = decodeURIComponent(u.pathname).replace(`/${cfg.repo}/`, '');
     let f = path.join(SITE, p || 'index.html');

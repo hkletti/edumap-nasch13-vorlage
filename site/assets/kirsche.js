@@ -3,9 +3,9 @@
    Gemeinsame Bestenliste: API unten eintragen (Skript liga.php auf eigenem Webspace). Leer = nur dieses Gerät. */
 (function () {
   'use strict';
-  var API = '';                       // gemeinsame Liste: Adresse von liga.php (wird beim Bauen aus config.json liga_api gesetzt; leer = nur dieses Gerät)
+  var API = 'https://kletti.uber.space/liga/liga.php';                       // gemeinsame Liste: Adresse von liga.php (wird beim Bauen aus config.json liga_api gesetzt; leer = nur dieses Gerät)
   // Feste, unschlagbare Plätze ganz oben in jeder Wertung (Reihenfolge = Platz). Leer lassen = keine festen Plätze.
-  var JEDI = [];                      // z. B. ['Frau Muster'] (wird beim Bauen aus config.json jedi gesetzt)
+  var JEDI = ['Herr Schlüter', 'Herr Kletti'];                      // z. B. ['Frau Muster'] (wird beim Bauen aus config.json jedi gesetzt)
   var JEDI_RANG = 'Großkirsch-Jedi';
   var KEY = 'nasch13:kirsche';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
