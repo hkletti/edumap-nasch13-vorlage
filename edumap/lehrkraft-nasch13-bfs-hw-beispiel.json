@@ -69,7 +69,7 @@
     },
     {
      "title": "🔗 Die wichtigsten Links",
-     "content": "**Für die Noten:**\n\n{#📒 Notenbuch öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/notenbuch.html}\n\n{#🧭 Schüler-Edumap}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n{#🌐 Alle Blätter}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}",
+     "content": "**Für die Noten:**\n\n{#📒 Notenbuch öffnen}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/notenbuch.html}\n\n{#🧭 Edumap der Klasse}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n{#🌐 Alle Blätter}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}",
      "subject": "Links",
      "booktime": null,
      "booklimit": "0",
@@ -163,7 +163,7 @@
    "boxes": [
     {
      "title": "📱 Schritt 1 · Map zeigen",
-     "content": "!#u1\nZeig der Klasse die **Schüler-Edumap** (Beamer oder Link in IServ). Dort finden alle ihre Einheiten und die Blätter.\n\n{#🧭 Schüler-Edumap}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n💡 Ohne Anmeldung, am Handy oder PC. Jedes Blatt hat einen QR-Code und lässt sich drucken.",
+     "content": "!#u1\nZeig der Klasse die **Edumap der Klasse** (Beamer oder Link in IServ). Dort finden alle ihre Einheiten und die Blätter.\n\n{#🧭 Edumap der Klasse}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n💡 Ohne Anmeldung, am Handy oder PC. Jedes Blatt hat einen QR-Code und lässt sich drucken.",
      "subject": "Unterricht",
      "booktime": null,
      "booklimit": "0",
@@ -205,7 +205,7 @@
     },
     {
      "title": "🔑 Schritt 4 · Lerncheck",
-     "content": "Am Ende jeder Einheit: **Lerncheck** (15 Min.), allein, Seite nicht verlassen.\n\nAm Ende sieht die Person sofort:\n- **Punkte, Prozent und Note** (IHK-Schlüssel: 1 ab 92 %, 2 ab 81 %, 3 ab 67 %, 4 ab 50 %, 5 ab 30 %)\n- ihren **Code** → in IServ bei der passenden Lerncheck-Aufgabe abgeben\n- ob sie zum **Kurzvortrag** muss\n\n💡 Sag vorher: „Handy auf leise, Seite nicht wechseln. Wer die Seite verlässt, muss immer vortragen.“",
+     "content": "Am Ende jeder Einheit: **Lerncheck** (15 Min.), allein, Seite nicht verlassen.\n\nAm Ende sieht die Person sofort:\n- **Punkte, Prozent und Note** (IHK-Schlüssel: 1 ab 92 %, 2 ab 81 %, 3 ab 67 %, 4 ab 50 %, 5 ab 30 %)\n- ihren **Code** → in IServ in die Sammel-Abgabe „KLASSE · Beispiel · Lerncheck-Codes“, jeder neue Code in eine neue Zeile\n- ob sie zum **Kurzvortrag** muss\n\n💡 Sag vorher: „Handy auf leise, Seite nicht wechseln. Wer die Seite verlässt, muss immer vortragen.“",
      "subject": "Unterricht",
      "booktime": null,
      "booklimit": "0",
@@ -245,7 +245,7 @@
     },
     {
      "title": "✅ Schritt 6 · Vortrag anhören und bestätigen",
-     "content": "Die Person kommt mit der **Vortragskarte** auf dem Handy (2 Min. Vortrag).\n\n 1. Zuhören und auf der Karte die **Kernpunkte abhaken**.\n2. Mindestens die Hälfte genannt = **bestätigt**. Mit dem Finger unterschreiben.\n3. Die Karte zeigt einen **V-Code**. Den gibt die Person in derselben IServ-Aufgabe ab.\n\n⚠️ Nicht bestätigt → der Lerncheck ist **ungültig**. Die Person kann ihn wiederholen.",
+     "content": "Die Person kommt mit der **Vortragskarte** auf dem Handy (2 Min. Vortrag).\n\n 1. Zuhören und auf der Karte die **Kernpunkte abhaken**.\n2. Mindestens die Hälfte genannt = **bestätigt**. Mit dem Finger unterschreiben.\n3. Die Karte zeigt einen **V-Code**. Den gibt die Person in derselben IServ-Abgabe ab, in einer neuen Zeile.\n\n⚠️ Nicht bestätigt → der Lerncheck ist **ungültig**. Die Person kann ihn wiederholen.",
      "subject": "Kurzvortrag",
      "booktime": null,
      "booklimit": "0",
@@ -271,7 +271,7 @@
    "boxes": [
     {
      "title": "📥 Schritt 7 · Codes aus IServ holen",
-     "content": "!#n1\n 1. In IServ die Lerncheck-Aufgabe öffnen (Links in der Klassen-Spalte rechts).\n2. **Alles markieren** (Strg+A) und **kopieren** (Strg+C).\n\n💡 Text davor oder dahinter stört nicht. Das Notenbuch findet Codes und Namen selbst.\n⚠️ Noch nicht mit echten Lerncheck-Abgaben erprobt: beim ersten Mal genau hinschauen.",
+     "content": "!#n1\n 1. In IServ die Abgabe „KLASSE · Beispiel · Lerncheck-Codes“ öffnen (Link in der Klassen-Spalte rechts). Alle Lernchecks der Klasse liegen dort, je Person alle Codes untereinander.\n2. **Alles markieren** (Strg+A) und **kopieren** (Strg+C).\n\n💡 Text davor oder dahinter stört nicht. Das Notenbuch findet Codes und Namen selbst.\n⚠️ Noch nicht mit echten Lerncheck-Abgaben erprobt: beim ersten Mal genau hinschauen.",
      "subject": "Noten",
      "booktime": null,
      "booklimit": "0",
@@ -325,7 +325,7 @@
    "boxes": [
     {
      "title": "🏫 BFS-HW · Berufsfachschule Hauswirtschaft (1-jährig)",
-     "content": "!#b0\n**Klasse:** KLASSE\n**Lehrkräfte:** NAME (in IServ verwaltend)\n\n{#🧭 Schüler-Edumap}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n{#🌐 Alle Blätter}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}",
+     "content": "!#b0\n**Klasse:** KLASSE\n**Lehrkräfte:** NAME (in IServ verwaltend)\n\n{#🧭 Edumap der Klasse}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}\n\n{#🌐 Alle Blätter}{https://DEIN-GITHUB-NAME.github.io/nasch13-bfs-hw-beispiel/}",
      "subject": "BFS-HW",
      "booktime": null,
      "booklimit": "0",
@@ -338,8 +338,8 @@
      "extras": null
     },
     {
-     "title": "📥 IServ-Aufgaben BFS-HW (1)",
-     "content": "Hier geben die Schülerinnen und Schüler ihre **Lerncheck-Codes** ab. Ein Tipp öffnet die Abgaben (Lehrkraft-Ansicht).\n\n- Lerncheck Beispiel Einheit 1 Gut präsentieren (IServ-Nummer fehlt noch in iserv.json)\n\n💡 In IServ heißen sie „BFS-HW · Beispiel · Lerncheck …“.",
+     "title": "📥 IServ-Abgabe BFS-HW",
+     "content": "Hier geben die Lernenden **alle Lerncheck-Codes** ab, in **einer** Abgabe je Fach und Klasse. Jeder neue Code (auch der V-Code) kommt in eine neue Zeile, alte bleiben stehen.\n\n⚠️ IServ-Nummer fehlt noch: in config.json bei iserv_codes eintragen.\n\nGilt für 1 Lernchecks: Einheit 1 Gut präsentieren.\n\n💡 In IServ: Titel „KLASSE · Beispiel · Lerncheck-Codes“, Tag **NaSch13**. Das Notenbuch merkt sich schon eingelesene Codes.",
      "subject": "BFS-HW",
      "booktime": null,
      "booklimit": "0",
@@ -378,7 +378,7 @@
      "extras": null
     },
     {
-     "title": "📞 Ansprechpartner",
+     "title": "📞 Ansprechpersonen",
      "content": "**NAME**: Fach und Bildungsgang\n\nNachhaltige Schülerfirma 13 der BBS II Wolfsburg (NaSch13)",
      "subject": "Hilfe",
      "booktime": null,

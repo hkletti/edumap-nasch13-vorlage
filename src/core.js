@@ -1,4 +1,4 @@
-/* NaSch13 Lerncheck – gemeinsamer Kern (Schülerseite und Auswertung).
+/* NaSch13 Lerncheck – gemeinsamer Kern (Seite der Lernenden und Auswertung).
    Zufall, Fragenauswahl, Codes. Enthält KEINE Lösungen. */
 (function (root) {
   'use strict';
@@ -22,7 +22,7 @@
     return a;
   }
 
-  /* Baut aus Seed + Test die Fragenfolge. Identisch auf Schülerseite und in der Auswertung. */
+  /* Baut aus Seed + Test die Fragenfolge. Identisch auf Seite der Lernenden und in der Auswertung. */
   function buildPaper(test, seed) {
     const rng = mulberry32(seed * 2654435761 >>> 0);
     const mc = [], num = [];
@@ -168,7 +168,7 @@
     return { prefix: m[1], seed, nameHash: nh, mask, checked: n, date: new Date(EPOCH + day * 86400000) };
   }
 
-  /* Kurzvortrag-Los: steckt im Seed, Schülerseite und Auswertung rechnen gleich.
+  /* Kurzvortrag-Los: steckt im Seed, Seite der Lernenden und Auswertung rechnen gleich.
      Seite verlassen oder unter 3 Minuten fertig → immer Vortrag. Sonst Los mit test.talkPct (Standard 17 % ≈ 1 von 6). */
   function talkDraw(test, r) {
     if (!test.talks || !Object.keys(test.talks).length || !test.praxis) return null;

@@ -25,6 +25,7 @@
  "talk_pct": 17,
  "kuerzel": "XX",
  "iserv_base": "https://bbs2wob.de/iserv/exercise/show/",
+ "iserv_codes": 0,
  "units": {
   "1": "Gut präsentieren"
  },
@@ -40,6 +41,9 @@
  "bg_lang": "Berufsfachschule Hauswirtschaft (1-jährig)",
  "dark": "#334155",
  "liga_api": "https://kletti.uber.space/liga/liga.php",
- "jedi": ["Herr Schlüter", "Herr Kletti"],
+ "jedi": [
+  "Herr Schlüter",
+  "Herr Kletti"
+ ],
  "jedi_rang": "Großkirsch-Jedi"
 }

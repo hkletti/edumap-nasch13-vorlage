@@ -124,7 +124,7 @@ def test(slug, tid, prefix, title, u, ref, questions, talks, praxis, nMc=12, min
         if not q['ref']: q['ref'] = ref
     assert sum(q['type'] == 'mc' for q in questions) >= nMc + 3, (slug, len(questions))
     t = dict(id=tid, prefix=prefix, title=f'Lerncheck {FN} {title}', lf=LFN[u], minutes=minutes or CFG['lcmin'], nMc=nMc, nNum=0,
-             book=ref, iservTitle=f'{SHORT} · {FN} · Lerncheck {title} (NaSch13)',
+             book=ref, iservTitle=f"{CFG['klasse']} · {FN} · Lerncheck-Codes",
              talks={k: dict(t=v[0], k=v[1]) for k, v in talks.items()}, praxis=dict(t=praxis[0], k=praxis[1]),
              questions=questions)
     (CONTENT / f'{slug}-test.json').write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding='utf-8')
