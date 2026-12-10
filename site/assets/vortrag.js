@@ -1,4 +1,4 @@
-/* NaSch13 Kurzvortrag: Vortragskarte (Schülerin/Schüler) und Bewertung (Lehrkraft) */
+/* NaSch13 Kurzvortrag: Vortragskarte (Lernende) und Bewertung (Lehrkraft) */
 (function () {
   'use strict';
   const C = window.NaschCore, $ = (s) => document.querySelector(s);

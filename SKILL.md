@@ -7,15 +7,15 @@ description: Baut Edumaps mit Arbeitsblättern, Lerncheck mit Sofort-Note, Kurzv
 
 Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsystem für ein Fach und eine Klasse, genau nach dem Vorbild der **Nachhaltigen Schülerfirma 13 der BBS II Wolfsburg** (NaSch13). Das System ist an der BBS II Wolfsburg Berufsbildende Schulen entstanden und im Unterricht erprobt (Ernährung, Englisch, Politik). Es funktioniert für jedes Fach, zum Beispiel Deutsch, Mathe oder Religion.
 
-**Schreibregel:** Immer „nachhaltige Schülerfirma“ schreiben, nie nur „Schülerfirma“. Voller Name: „Nachhaltige Schülerfirma 13 der BBS II Wolfsburg“ (NaSch13). Die Schule heißt „BBS II Wolfsburg Berufsbildende Schulen“.
+**Schreibregel:** Geschlechtsneutral schreiben, in allen Texten, Titeln und Beschriftungen: „Lernende“, „Lehrkräfte“, „die Person“, „Ansprechpersonen“ statt „Schüler“, „Lehrer“, „Ansprechpartner“. Ausnahme ist nur der Eigenname der nachhaltigen Schülerfirma. Immer „nachhaltige Schülerfirma“ schreiben, nie nur „Schülerfirma“. Voller Name: „Nachhaltige Schülerfirma 13 der BBS II Wolfsburg“ (NaSch13). Die Schule heißt „BBS II Wolfsburg Berufsbildende Schulen“.
 
 ## Mit der Lehrkraft arbeiten
 
 - Die Lehrkraft ist keine Programmiererin und kein Programmierer. Erkläre jeden Schritt, den sie selbst machen muss, **Klick für Klick** in einfachen, kurzen Sätzen. Keine Fachwörter ohne Erklärung.
 - Frag zu Beginn nur das Nötigste (siehe „Start-Fragen“). Alles andere entscheidest du nach dieser Vorlage.
 - **Erst ein Beispiel zeigen, dann alles bauen.** Bau zuerst eine Einheit (Plan-Blatt, ein Blatt, Lerncheck) und zeig sie als Vorschau. Erst nach dem Okay die restlichen Einheiten.
-- Alles, was Schülerinnen und Schüler sehen (online stellen, Edumap ändern, IServ-Aufgaben anlegen), erst nach ausdrücklichem Okay der Lehrkraft.
-- Keine Schülernamen, Noten, Passwörter oder Zugangsdaten in Repositories, Edumaps, Gedächtnis oder an externe Dienste. Namen und Codes verarbeitet nur das Notenbuch im Browser der Lehrkraft.
+- Alles, was Lernende sehen (online stellen, Edumap ändern, IServ-Aufgaben anlegen), erst nach ausdrücklichem Okay der Lehrkraft.
+- Keine Namen von Lernenden, Noten, Passwörter oder Zugangsdaten in Repositories, Edumaps, Gedächtnis oder an externe Dienste. Namen und Codes verarbeitet nur das Notenbuch im Browser der Lehrkraft.
 
 ### Start-Fragen (einmal, gesammelt)
 1. Fach, Bildungsgang und Klasse (z. B. „Deutsch, BFS Hauswirtschaft, BF26HW-1“).
@@ -28,12 +28,12 @@ Mit diesem Skill baust du für eine Lehrkraft ein komplettes digitales Lernsyste
 
 | Teil | Für wen | Wo |
 |---|---|---|
-| Arbeitsblätter (Übungsblätter, Plan-/Sprint-Blatt je Einheit) | Lernende | GitHub Pages, verlinkt in der Schüler-Edumap |
+| Arbeitsblätter (Übungsblätter, Plan-/Sprint-Blatt je Einheit) | Lernende | GitHub Pages, verlinkt in der Lernenden-Edumap |
 | Lerncheck je Einheit mit Sofort-Note und Kurzvortrag-Los | Lernende | GitHub Pages |
 | Vortragskarte (`vortrag.html`) | Lernende + Lehrkraft | GitHub Pages |
-| Schüler-Edumap | Lernende | nds.edumaps.de, öffentliche Freigabe |
-| Lehrkraft-Edumap | Lehrkräfte | nds.edumaps.de, eigene Map, nicht von der Schüler-Map verlinkt |
-| IServ-Aufgabe je Lerncheck | Lernende geben nur den Code ab | IServ der Schule |
+| Lernenden-Edumap | Lernende | nds.edumaps.de, öffentliche Freigabe |
+| Lehrkraft-Edumap | Lehrkräfte | nds.edumaps.de, eigene Map, nicht von der Lernenden-Map verlinkt |
+| Eine IServ-Abgabe je Fach und Klasse („… · Lerncheck-Codes“) | Lernende sammeln dort alle Codes untereinander | IServ der Schule |
 | Notenbuch (`notenbuch.html`) | Lehrkraft | GitHub Pages, Daten nur im Browser |
 | Datei fürs Notenprogramm der BBS II | Lehrkraft | Export aus dem Notenbuch |
 | Kirsch-Arcade + Bestenliste | Lernende (freiwillig, keine Note) | in den Blättern versteckt, gemeinsame NaSch13-Liga |
@@ -98,17 +98,17 @@ Dann die Quellen im privaten Repo committen und den Inhalt von `site/` ins öffe
 
 ## 4. Lerncheck mit Sofort-Note und Kurzvortrag
 
-- Ablauf für Lernende: Lerncheck allein, Seite nicht verlassen → am Ende Punkte, Prozent, Note (vorläufig, falls Vortrag gelost) und ein **Ergebniscode** → Code in die IServ-Aufgabe eintragen.
-- Bei Los: Vortragskasten mit Thema und „zu Herrn/Frau … in der nächsten Stunde“, Knopf **Vortragskarte**. Die Lehrkraft öffnet die Karte, hakt die Kernpunkte ab (mindestens die Hälfte = bestätigt), Fingerunterschrift → **V-Code**. Den V-Code geben die Lernenden in **dieselbe** IServ-Aufgabe ab.
+- Ablauf für Lernende: Lerncheck allein, Seite nicht verlassen → am Ende Punkte, Prozent, Note (vorläufig, falls Vortrag gelost) und ein **Ergebniscode** → Code in die Sammel-Abgabe „<Klasse> · <Fach> · Lerncheck-Codes“ eintragen, in eine neue Zeile unter die alten Codes.
+- Bei Los: Vortragskasten mit Thema und „zu Herrn/Frau … in der nächsten Stunde“, Knopf **Vortragskarte**. Die Lehrkraft öffnet die Karte, hakt die Kernpunkte ab (mindestens die Hälfte = bestätigt), Fingerunterschrift → **V-Code**. Den V-Code geben die Lernenden in **dieselbe** Sammel-Abgabe ab, ebenfalls in einer neuen Zeile.
 - Der Code enthält Präfix, Klasse, Antworten und Zeit; das Notenbuch liest ihn ohne Server aus.
 - **Lerncheck-Fragen nach dem ersten Einsatz nie umformulieren, löschen, einfügen oder umsortieren** (die Reihenfolge der Antworten hängt am Fragetext; alte Codes würden falsch gewertet). Sicher ist nur, einen falschen Ablenker-Text zu tauschen. Immer an allen Stellen ändern: Generator, `*-test.json`, `site/assets/tests/*.js`, danach neu bauen und vergleichen.
 - Technische Grenzen: Multiple Choice höchstens 7 Optionen; Zahl-Antworten ganzzahlig 0–4094.
 - Bekannte Schwäche (offen sagen): Wer sich technisch auskennt, könnte Antworten aus den Hashes durchprobieren. Gegenmittel ist der Seite-verlassen-Zähler mit Pflichtvortrag.
 
-## 5. Schüler-Edumap
+## 5. Lernenden-Edumap
 
 - Edumaps hat keine Programmierschnittstelle. Der Weg ist ein **JSON-Import**: `edumap/<repo>.json` erzeugen → in Edumaps **Map erstellen → Importieren → Datei** → hochladen. Jeder Import legt eine **neue** Map an. Format: https://nds.edumaps.de/docs/json
-- Aufbau: Spalte **Start** (Hallo-Kasten mit 4 Schritten, „Zu meiner Einheit springen“, „So arbeitest du“, „🏆 Großkirschig-Liga“), dann je Einheit eine Spalte: Plan/Sprint-Blatt („kein Code“), Blatt 1–3 („kein Code“, „Du gibst nichts ab.“), **Lerncheck (Code → IServ)** mit Knopf zur IServ-Aufgabe, anonymer Rückblick. Am Ende Spalte „Für Lehrkräfte“ (nur Hinweis, keine Links zur Lehrkraft-Map).
+- Aufbau: Spalte **Start** (Hallo-Kasten mit 4 Schritten, „Zu meiner Einheit springen“, „So arbeitest du“, „🏆 Großkirschig-Liga“), dann je Einheit eine Spalte: Plan/Sprint-Blatt („kein Code“), Blatt 1–3 („kein Code“, „Du gibst nichts ab.“), **Lerncheck (Code → IServ)** mit Knopf zur Sammel-Abgabe und dem Satz „neuer Code in eine neue Zeile, alte stehen lassen“, anonymer Rückblick. Am Ende Spalte „Für Lehrkräfte“ (nur Hinweis, keine Links zur Lehrkraft-Map).
 - Start-Nachricht (Fenster beim Öffnen, max. 500 Zeichen) endet mit: „Wichtig: Die Blätter haben keinen Code. Einen Code gibt es nur im Lerncheck.“
 - Freigabe: Map bearbeiten → Titel anklicken → **Öffentliche Freigabe** → Speichern. Für Lernende nur den Freigabe-Link mit 4. Segment teilen (`…/<id>/<nr>/<a>/<b>`), ohne Login prüfen. Diesen Link als `schueler_map` in `config.json` eintragen (für die Lehrkraft-Map).
 - Aussehen: Hintergrund = helle Fachfarbe, Titel schwarz, Abdunkeln und Unschärfe aus. Box-Farbe dunkel mit `flags: "0"` (farbige Titelleiste, weißer Inhalt). Weiße Schrift auf Farbe nur für Überschriften, nie für Boxen mit Übungen.
@@ -118,23 +118,30 @@ Dann die Quellen im privaten Repo committen und den Inhalt von `site/` ins öffe
 
 ## 6. Lehrkraft-Edumap
 
-Eine eigene Map je Fach (`src/edumap_lehrkraft.py`), **nicht** von der Schüler-Map verlinkt. Motivierend und schön, ohne Vorlesen. Keine Passwörter, Kennungen, Lösungen oder Schülerdaten.
-Spalten: **Start** (Links: Notenbuch, Schüler-Map, alle Blätter) · **Idee dahinter** (Selbstkontrolle, Code, Sofort-Note, KI-Resilienz, dazu Kirsch-Arcade mit den Boxen „Spiele, Liga, Witze“ und „Wo die Geheimnisse stecken“) · **Im Unterricht** (1 Map zeigen, 2 Plan-Blatt, 3 Blätter, 4 Lerncheck) · **Kurzvortrag** (5 Wer muss vortragen, 6 abhaken, V-Code) · **Noten** (7 Codes aus IServ holen, 8 Notenbuch, 9 Ab ins Notenprogramm) · je Klasse eine Spalte mit den IServ-Lehrkraft-Links der Aufgaben · **Hilfe**.
+Eine eigene Map je Fach (`src/edumap_lehrkraft.py`), **nicht** von der Lernenden-Map verlinkt. Motivierend und schön, ohne Vorlesen. Keine Passwörter, Kennungen, Lösungen oder Daten von Lernenden.
+Spalten: **Start** (Links: Notenbuch, Lernenden-Map, alle Blätter) · **Idee dahinter** (Selbstkontrolle, Code, Sofort-Note, KI-Resilienz, dazu Kirsch-Arcade mit den Boxen „Spiele, Liga, Witze“ und „Wo die Geheimnisse stecken“) · **Im Unterricht** (1 Map zeigen, 2 Plan-Blatt, 3 Blätter, 4 Lerncheck) · **Kurzvortrag** (5 Wer muss vortragen, 6 abhaken, V-Code) · **Noten** (7 Codes aus IServ holen, 8 Notenbuch, 9 Ab ins Notenprogramm) · je Klasse eine Spalte mit dem Lehrkraft-Link zur Sammel-Abgabe · **Hilfe**.
 Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg wie oben.
 
-## 7. IServ: Aufgaben anlegen und Codes einsammeln
+**Ordnen und mit Lehrkräften teilen (Edumaps):**
+- **Ordner** (Meine Maps → Ordner → „Neuer Ordner“): je Klasse ein Ordner mit den Maps der Klasse, dazu ein Ordner „Lehrkraft NaSch13“ für die Lehrkraft-Maps. Ordner enthalten nur Verweise: Maps und Links bleiben gleich, eine Map darf in mehreren Ordnern liegen. Ordner privat lassen (nicht gelistet).
+- **Klassen & Gruppen** in Edumaps enthalten nur Lehrkraft-Konten (Lernende haben dort kein Konto). Sie dienen nur zum Teilen: Map → Teilen → **„Mit Gruppe teilen“** → Gruppe wählen → **Lesen** oder **Bearbeiten**. Die Map erscheint bei den Mitgliedern unter „Empfangen“. Zweite Lehrkraft im Fach: Bearbeiten; andere: Lesen. Erneutes Teilen überschreibt die Stufe, Zurücknehmen geht jederzeit.
+- Lernende bekommen weiter nur den Freigabe-Link der Lernenden-Map, ohne Anmeldung.
+
+## 7. IServ: eine Sammel-Abgabe je Fach und Klasse
 
 > Diese Schritte nur im eingeloggten Browser der Lehrkraft. Claude liest in IServ keine Abgaben, Namen oder Mails.
 
-**Aufgabe je Lerncheck anlegen** (Lehrkraft klickt, oder Claude in Chrome nach Okay):
-1. IServ → **Aufgaben** → **Hinzufügen**.
-2. Titel nach Schema „<Bildungsgang> · <Fach> · Lerncheck <Einheit> <Thema>“ (steht als `iservTitle` in der Test-Datei).
-3. Beschreibung: „Gib hier nur deinen Code aus dem Lerncheck ein. Wenn du einen Kurzvortrag hattest: auch den V-Code.“
-4. Abgabe: **nur Texteingabe**, kein Datei-Upload, keine Termine nötig.
-5. Teilnehmende: die Klasse. Optional Tag (z. B. Fach) zum Filtern. Zweite Lehrkraft: Reiter **Erweitert** → verwaltende Benutzer.
-6. Speichern. Die Nummer aus der Adresse (`…/exercise/show/<ID>`) in `src/iserv.json` eintragen (`"<pfx>n01": ID`), neu bauen: Lerncheck und Edumaps bekommen den Knopf zur Abgabe.
+**Grundsatz:** Nicht eine Abgabe je Lerncheck, sondern **eine einzige Abgabe je Fach und Klasse**. Alle Lerncheck-Codes und V-Codes einer Person stehen untereinander in ihrem einen Textfeld. Die Klasse steckt im Code, das Notenbuch ordnet selbst zu. Unterrichten mehrere Klassen dasselbe Fach gemeinsam, reicht eine Abgabe für alle (Titel dann mit dem Bildungsgang statt der Klasse).
 
-**Codes einsammeln:** In IServ die Aufgabe öffnen (Lehrkraft-Ansicht `…/manage/exercise/show/<ID>`), alle Abgaben markieren und kopieren → im Notenbuch einfügen → **„Einlesen“**. Das Notenbuch findet Codes und Namen selbst, ordnet Fach und Klasse über das Präfix zu und zeigt offene Vorträge.
+**Abgabe anlegen** (Lehrkraft klickt, oder Claude in Chrome nach Okay):
+1. IServ → **Aufgaben** → **Hinzufügen**.
+2. Titel genau: „<Klasse> · <Fach> · Lerncheck-Codes“ (so baut `build.py` ihn aus `klasse` und `fach_name`), z. B. „KLASSE · Deutsch · Lerncheck-Codes“. **Tag: „NaSch13“.**
+3. Beschreibung: „Hier sammelst du alle Codes aus den Lernchecks. Jeder neue Code (auch ein V-Code vom Kurzvortrag) kommt in eine neue Zeile. Alte Codes nicht löschen.“
+4. Abgabe: **nur Texteingabe**, kein Datei-Upload. Ende: Schuljahresende.
+5. Teilnehmende: die Klasse. Weitere Lehrkräfte im Fach: Reiter **Erweitert** → verwaltende Benutzer.
+6. Speichern. Die Nummer aus der Adresse (`…/exercise/show/<ID>`) in `src/config.json` bei `iserv_codes` eintragen, neu bauen: alle Lernchecks, die Vortragskarte und beide Edumaps zeigen auf diese Abgabe.
+
+**Codes einsammeln:** Die Abgabe öffnen (Lehrkraft-Ansicht `…/manage/exercise/show/<ID>`), alles markieren und kopieren → im Notenbuch einfügen → **„Einlesen“**. Das Notenbuch findet alle Codes und Namen, ordnet Fach, Klasse und Lerncheck über das Präfix zu, zeigt offene Vorträge und **merkt sich schon eingelesene Codes**. Darum ist es nicht schlimm, wenn jemand später alte Zeilen löscht. Einfach jedes Mal den ganzen Text neu einfügen.
 
 > ⚠ **Noch nicht im Echtbetrieb getestet:** Wie IServ die Text-Abgaben genau anzeigt (eine Seite oder einzeln) und ob Kopieren aller Abgaben in einem Rutsch klappt, ist noch nicht mit echten Lerncheck-Abgaben erprobt. Beim ersten Mal mit der Lehrkraft gemeinsam ansehen und den Weg anpassen.
 
@@ -164,7 +171,7 @@ Titel-Schema: „LEHRKRAFT · <FACH> · <Bildungsgänge>“. Gleicher Import-Weg
 - **Bestenliste** `bestenliste.html`: Spitznamen aus „Adjektiv + Tier + Zahl“ (keine Freitexte, keine echten Namen). Ohne Server zählt die Liste je Gerät.
 - **Gemeinsame NaSch13-Liga (Standard, im Echtbetrieb erprobt):** Alle Lehrkräfte der BBS II nutzen eine Liga auf Herrn Klettis Webspace. Die Vorlage hat sie schon eingestellt: `liga_api` = `https://kletti.uber.space/liga/liga.php`, `jedi` = `["Herr Schlüter", "Herr Kletti"]` (feste, unschlagbare Plätze ganz oben, Rang „Großkirsch-Jedi“). Diese Werte nicht ändern, sonst zeigen die Seiten verschiedene Listen. Einmalig nötig: Herr Kletti schaltet die Seiten-Adresse der neuen Lehrkraft (`https://<github-name>.github.io`) und ihre Fachnamen (genau wie `fach_name`) in seiner `liga.php` frei (`$SEITEN`, `$FAECHER`). Sag der Lehrkraft, dass sie ihm beides schickt. Bis dahin zählen die Punkte nur je Gerät, sonst funktioniert alles. Prüfen danach: Liga zeigt „Alle Fächer, alle Klassen, alle Geräte“.
 - **Eigene Liga (nur auf Wunsch):** `extras/liga.php` (eine Datei, PHP 7.4 oder neuer) auf einen eigenen Webspace laden, darin `$SEITEN` und `$FAECHER` setzen, Adresse bei `liga_api` eintragen, `jedi` anpassen oder leeren, neu bauen. `liga_api` leer = Liste nur je Gerät. Hochladen auf fremde Server nur mit Okay der Lehrkraft; nichts anderes auf dem Webspace anfassen.
-- Die Lehrkraft-Map erklärt Verstecke, Spiele und Liga, die Schüler-Map hat nur die Box „🏆 Großkirschig-Liga“.
+- Die Lehrkraft-Map erklärt Verstecke, Spiele und Liga, die Lernenden-Map hat nur die Box „🏆 Großkirschig-Liga“.
 
 ## 11. Fallstricke
 

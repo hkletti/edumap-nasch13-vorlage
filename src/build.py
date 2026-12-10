@@ -34,6 +34,8 @@ OWNER = CFG['owner']
 FACH = CFG['fach']            # z. B. 'DEUTSCH' (Großbuchstaben, Schild oben)
 FACH_N = CFG['fach_name']     # z. B. 'Deutsch'
 ISERV_BASE = CFG.get('iserv_base', 'https://bbs2wob.de/iserv/exercise/show/')
+ISERV_CODES = CFG.get('iserv_codes') or 0   # Nummer der EINEN Sammel-Abgabe je Fach und Klasse
+CODES_T = f"{CFG['klasse']} · {FACH_N} · Lerncheck-Codes"   # Titel dieser Abgabe in IServ
 PFX = CFG['pfx']
 BASE = f'{OWNER}.github.io/{REPO}/'
 SCHOOL = 'BBS II Wolfsburg Berufsbildende Schulen'
@@ -356,7 +358,7 @@ LC_BODY = '''
   <div class="card mission"><div class="kicker">So läuft der Lerncheck</div>
     <p>Du bekommst <b>{n} Fragen</b> und hast <b>{min} Minuten</b>. Jede Person hat andere Fragen in anderer Reihenfolge.</p>
     <p>Bleib auf dieser Seite. Wenn du die Seite verlässt (andere App, Suche, KI), wird das gezählt.</p>
-    <p>Am Ende bekommst du einen <b>Code</b>. Den gibst du in der IServ-Aufgabe „{iserv_title}“ ab. Die Seite zeigt dir danach Schritt für Schritt, wie das geht.</p><p>Deine <b>Note siehst du sofort</b> am Ende. Manchmal wird ein <b>Kurzvortrag</b> (2 Minuten) ausgelost. Das zeigt dir die Seite auch sofort.</p></div>
+    <p>Am Ende bekommst du einen <b>Code</b>. Den gibst du in der IServ-Abgabe „{iserv_title}“ ab. Dort sammelst du alle Codes, jeden in einer neuen Zeile. Die Seite zeigt dir danach Schritt für Schritt, wie das geht.</p><p>Deine <b>Note siehst du sofort</b> am Ende. Manchmal wird ein <b>Kurzvortrag</b> (2 Minuten) ausgelost. Das zeigt dir die Seite auch sofort.</p></div>
   <div class="card">
     <label class="f" for="name">Vor- und Nachname</label><input type="text" id="name" autocomplete="name">
     <label class="f" for="klasse">Klasse</label><input type="text" id="klasse">
@@ -387,7 +389,7 @@ LC_BODY = '''
     <div class="step"><div class="num">2</div><div><b>IServ-Aufgabe öffnen.</b> Tippe auf den Knopf. Wenn IServ fragt: mit deinem Schulkonto anmelden.
       <a class="btn big" id="iserv-link" href="{iserv}" target="_blank" rel="noopener" style="margin-top:.5rem">➜ IServ-Aufgabe „{iserv_title}“ öffnen</a>
       <small class="muted">Oder selbst: IServ-App → <b>Aufgaben</b> → „{iserv_title}“.</small></div></div>
-    <div class="step"><div class="num">3</div><div><b>Code einfügen.</b> Scrolle nach unten zu <b>„Abgabe“</b>. Tippe lange in das Textfeld und wähle <b>„Einfügen“</b>.
+    <div class="step"><div class="num">3</div><div><b>Code einfügen.</b> Scrolle nach unten zu <b>„Abgabe“</b>. Tippe lange in das Textfeld und wähle <b>„Einfügen“</b>.<br><b>Steht da schon ein Code?</b> Dann tippe ans Ende, mach eine <b>neue Zeile</b> und füge dort ein. <b>Alte Codes nicht löschen.</b> Alle Lernchecks kommen in diese eine Abgabe.
       <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field hl">Mia Muster · {prefix}-8Y4G-4G8B-…</div><span class="pop">Einfügen</span></div></div></div></div>
     <div class="step"><div class="num">4</div><div><b>Abgeben.</b> Tippe auf <b>„Abgeben“</b> und bestätige. Fertig ist es erst, wenn IServ die Abgabe anzeigt.
       <div class="phone" aria-hidden="true"><div class="bar">IServ · Aufgaben</div><div class="box"><b>Abgabe</b><div class="field">Mia Muster · {prefix}-8Y4G-4G8B-…</div><span class="pbtn hl">Abgeben</span></div></div>
@@ -414,13 +416,11 @@ def scramble(t):
     return t
 
 
-ISERV = json.loads((SRC / 'iserv.json').read_text(encoding='utf-8')) if (SRC / 'iserv.json').exists() else {}
-
-
 def build_test(src: pathlib.Path):
     t = scramble(json.loads(src.read_text(encoding='utf-8')))
-    if src.stem[:5] in ISERV:
-        t['iserv'] = f'{ISERV_BASE}{ISERV[src.stem[:5]]}'
+    t['iservTitle'] = CODES_T
+    if ISERV_CODES:
+        t['iserv'] = f'{ISERV_BASE}{ISERV_CODES}'
     slug = src.stem.replace('-test', '-lc')   # en101-lc
     (SITE / 'assets' / 'tests').mkdir(parents=True, exist_ok=True)
     (SITE / 'assets' / 'tests' / f'{t["prefix"]}.js').write_text(
@@ -463,10 +463,10 @@ VORTRAG_BODY = '''
   <div class="card done" id="v-out" hidden><div class="kicker">Ergebnis</div>
     <p id="v-res"></p><p>Vortragscode:</p><p class="bigcode" id="v-code"></p>
     <img id="v-sigimg" class="sigimg" alt="Unterschrift">
-    <p class="no-print"><b>Letzter Schritt:</b> Kopiere den Vortragscode und gib ihn in IServ bei <b>derselben Lerncheck-Aufgabe</b> ab, unter deinem Lerncheck-Code. Dein Lerncheck zeigt jetzt „bestätigt“.</p>
+    <p class="no-print"><b>Letzter Schritt:</b> Kopiere den Vortragscode und gib ihn in IServ in derselben Abgabe <b>„{CODES_T}“</b> ab, in einer <b>neuen Zeile</b> unter deinen Codes. Dein Lerncheck zeigt jetzt „bestätigt“.</p>
     <div class="btns no-print"><button class="btn blue" id="v-copy" type="button">📋 Vortragscode kopieren</button><button class="btn ghost" id="v-print" type="button">🖨 Als PDF speichern</button></div></div>
 </section>
-'''.replace('{VTXT}', VTXT).replace('{VTIME}', VTIME)
+'''.replace('{VTXT}', VTXT).replace('{VTIME}', VTIME).replace('{CODES_T}', html.escape(CODES_T))
 
 
 def build_vortrag():

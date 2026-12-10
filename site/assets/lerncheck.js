@@ -1,4 +1,4 @@
-/* NaSch13 Lerncheck – Schülerseite. Enthält keine Lösungen im Klartext, nur Prüf-Hashes.
+/* NaSch13 Lerncheck – Seite der Lernenden. Enthält keine Lösungen im Klartext, nur Prüf-Hashes.
    Am Ende: sofort Punkte und Note, Kurzvortrag-Los (steckt im Seed, nicht wegklickbar), Code für IServ. */
 (function () {
   'use strict';

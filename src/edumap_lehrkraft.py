@@ -1,11 +1,12 @@
 """Lehrkraft-Edumap für dieses Fach (JSON-Import in Edumaps: Map erstellen → Importieren → Datei).
-Keine Passwörter, keine Lösungen, keine Schülerdaten, kein Vorlesen. Nicht von der Schüler-Map aus verlinken.
+Keine Passwörter, keine Lösungen, keine Daten von Lernenden, kein Vorlesen. Nicht von der Map der Lernenden aus verlinken.
 Aufruf (nach build.py, edumap.py und node src/verstecke.js): python3 -I src/edumap_lehrkraft.py → edumap/lehrkraft-<repo>.json
-Vorher in config.json eintragen: schueler_map (Freigabe-Link der Schüler-Map), lehrkraefte, kontakt. IServ-Nummern in iserv.json."""
+Vorher in config.json eintragen: schueler_map (Freigabe-Link der Map für die Lernenden), lehrkraefte, kontakt, iserv_codes (Nummer der Sammel-Abgabe)."""
 import json, re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((R / 'src/config.json').read_text(encoding='utf-8'))
-IS = json.loads((R / 'src/iserv.json').read_text()) if (R / 'src/iserv.json').exists() else {}
+ISC = C.get('iserv_codes') or 0   # eine Sammel-Abgabe je Fach und Klasse
+CT = f"{C['klasse']} · {C['fach_name']} · Lerncheck-Codes"
 VS = json.loads((R / 'src/verstecke.json').read_text(encoding='utf-8')) if (R / 'src/verstecke.json').exists() else []
 B = f"https://{C['owner']}.github.io/{C['repo']}/"
 ISV = C.get('iserv_base', 'https://bbs2wob.de/iserv/exercise/show/').replace('/exercise/show/', '/exercise/manage/exercise/show/')
@@ -51,7 +52,7 @@ regeln = box('📌 Die 3 Regeln für die Klasse', """ 1. **Arbeitsblätter: kein
 3. **Note sofort, Kurzvortrag manchmal.** Der Lerncheck zeigt die Note sofort. Etwa 1 von 6 wird zum **Kurzvortrag** gelost.
 
 💡 So steht es auch oben auf jedem Blatt im gelben bzw. grünen Kasten.""", 'Start', C_START)
-links = box('🔗 Die wichtigsten Links', f"**Für die Noten:**\n\n{NB}\n\n{k('🧭 Schüler-Edumap', SMAP)}\n\n{k('🌐 Alle Blätter', B)}", 'Links', C_START)
+links = box('🔗 Die wichtigsten Links', f"**Für die Noten:**\n\n{NB}\n\n{k('🧭 Lernenden-Edumap', SMAP)}\n\n{k('🌐 Alle Blätter', B)}", 'Links', C_START)
 
 d1 = box('🌱 Warum so?', f"""!#d1
 - **Selbstständig lernen:** Jede Person arbeitet im eigenen Tempo, am Handy oder auf Papier.
@@ -90,9 +91,9 @@ for v in VS:
 wo = box('🔍 Wo die Geheimnisse stecken', "Bitte **nicht an die Klasse weitergeben**, das Suchen gehört zum Spaß. 🐬 = Blatt hat eine Witzfrage.\n" + ('\n'.join(zeilen) or '(Liste fehlt: erst node src/verstecke.js laufen lassen.)'), 'Kirsch-Arcade', C_K)
 
 u1 = box('📱 Schritt 1 · Map zeigen', f"""!#u1
-Zeig der Klasse die **Schüler-Edumap** (Beamer oder Link in IServ). Dort finden alle ihre Einheiten und die Blätter.
+Zeig der Klasse die **Lernenden-Edumap** (Beamer oder Link in IServ). Dort finden alle ihre Einheiten und die Blätter.
 
-{k('🧭 Schüler-Edumap', SMAP)}
+{k('🧭 Lernenden-Edumap', SMAP)}
 
 💡 Ohne Anmeldung, am Handy oder PC. Jedes Blatt hat einen QR-Code und lässt sich drucken.""", 'Unterricht', C_UNT)
 u2 = box('📋 Schritt 2 · Plan-Blatt', """Zu Beginn jeder Einheit füllt jede Person ihr **Plan-Blatt** aus (kein Code).
@@ -111,7 +112,7 @@ u4 = box('🔑 Schritt 4 · Lerncheck', f"""Am Ende jeder Einheit: **Lerncheck**
 
 Am Ende sieht die Person sofort:
 - **Punkte, Prozent und Note** (IHK-Schlüssel: 1 ab 92 %, 2 ab 81 %, 3 ab 67 %, 4 ab 50 %, 5 ab 30 %)
-- ihren **Code** → in IServ bei der passenden Lerncheck-Aufgabe abgeben
+- ihren **Code** → in IServ in die Sammel-Abgabe „{CT}“, jeder neue Code in eine neue Zeile
 - ob sie zum **Kurzvortrag** muss
 
 💡 Sag vorher: „Handy auf leise, Seite nicht wechseln. Wer die Seite verlässt, muss immer vortragen.“""", 'Unterricht', C_UNT)
@@ -127,12 +128,12 @@ v2 = box('✅ Schritt 6 · Vortrag anhören und bestätigen', f"""Die Person kom
 
  1. Zuhören und auf der Karte die **Kernpunkte abhaken**.
 2. Mindestens die Hälfte genannt = **bestätigt**. Mit dem Finger unterschreiben.
-3. Die Karte zeigt einen **V-Code**. Den gibt die Person in derselben IServ-Aufgabe ab.
+3. Die Karte zeigt einen **V-Code**. Den gibt die Person in derselben IServ-Abgabe ab, in einer neuen Zeile.
 
 ⚠️ Nicht bestätigt → der Lerncheck ist **ungültig**. Die Person kann ihn wiederholen.""", 'Kurzvortrag', C_VOR)
 
-n1 = box('📥 Schritt 7 · Codes aus IServ holen', """!#n1
- 1. In IServ die Lerncheck-Aufgabe öffnen (Links in der Klassen-Spalte rechts).
+n1 = box('📥 Schritt 7 · Codes aus IServ holen', f"""!#n1
+ 1. In IServ die Abgabe „{CT}“ öffnen (Link in der Klassen-Spalte rechts). Alle Lernchecks der Klasse liegen dort, je Person alle Codes untereinander.
 2. **Alles markieren** (Strg+A) und **kopieren** (Strg+C).
 
 💡 Text davor oder dahinter stört nicht. Das Notenbuch findet Codes und Namen selbst.
@@ -157,19 +158,17 @@ info = box(f"🏫 {SHORT} · {C.get('bg_lang', C['label'])}", f"""!#b0
 **Klasse:** {', '.join(C['klassen'])}
 **Lehrkräfte:** {C.get('lehrkraefte', '')}
 
-{k('🧭 Schüler-Edumap', SMAP)}
+{k('🧭 Lernenden-Edumap', SMAP)}
 
 {k('🌐 Alle Blätter', B)}""", SHORT, C.get('dark', '#334155'))
-lcs = []
-for f in sorted((R / 'src/content').glob(C['pfx'] + '*-test.json')):
-    t = json.loads(f.read_text(encoding='utf-8'))
-    tid = f.stem[:5]
-    lcs.append(f"- {k(t['title'].replace('Lerncheck ' + FN + ' ', ''), ISV + str(IS[tid]))}" if tid in IS else f"- {t['title']} (IServ-Nummer fehlt noch in iserv.json)")
-isv = box(f'📥 IServ-Aufgaben {SHORT} ({len(lcs)})', f"""Hier geben die Schülerinnen und Schüler ihre **Lerncheck-Codes** ab. Ein Tipp öffnet die Abgaben (Lehrkraft-Ansicht).
+lcs = [json.loads(f.read_text(encoding='utf-8'))['title'] for f in sorted((R / 'src/content').glob(C['pfx'] + '*-test.json'))]
+isv = box(f'📥 IServ-Abgabe {SHORT}', f"""Hier geben die Lernenden **alle Lerncheck-Codes** ab, in **einer** Abgabe je Fach und Klasse. Jeder neue Code (auch der V-Code) kommt in eine neue Zeile, alte bleiben stehen.
 
-{chr(10).join(lcs)}
+{k('📥 ' + CT + ' (Lehrkraft-Ansicht)', ISV + str(ISC)) if ISC else '⚠️ IServ-Nummer fehlt noch: in config.json bei iserv_codes eintragen.'}
 
-💡 In IServ heißen sie „{SHORT} · {FN} · Lerncheck …“.""", SHORT, C.get('dark', '#334155'))
+Gilt für {len(lcs)} Lernchecks: {', '.join(t.replace('Lerncheck ' + FN + ' ', '') for t in lcs)}.
+
+💡 In IServ: Titel „{CT}“, Tag **NaSch13**. Das Notenbuch merkt sich schon eingelesene Codes.""", SHORT, C.get('dark', '#334155'))
 
 h1 = box('🆘 Wenn etwas hakt', """!#h1
 **„Wann bekomme ich einen Code?“** → Nur im Lerncheck. Blätter geben keinen Code.
@@ -181,7 +180,7 @@ h1 = box('🆘 Wenn etwas hakt', """!#h1
 **Notenbuch findet keinen Code** → Ganzen Text der IServ-Abgaben kopieren, nicht nur die Namen.
 
 **Person verlässt die Seite im Lerncheck** → Sie muss immer vortragen. So ist es fair für alle.""", 'Hilfe', C_HILFE)
-h2 = box('📞 Ansprechpartner', C.get('kontakt', '') + "\n\nNachhaltige Schülerfirma 13 der BBS II Wolfsburg (NaSch13)", 'Hilfe', C_HILFE)
+h2 = box('📞 Ansprechpersonen', C.get('kontakt', '') + "\n\nNachhaltige Schülerfirma 13 der BBS II Wolfsburg (NaSch13)", 'Hilfe', C_HILFE)
 
 paths = [col('🚀 START', [willkommen, weg, regeln, links], C_START, 'Hier beginnst du.', '1'),
          col('🌱 Die Idee dahinter', [d1, d2, kirsche, wo], C_DID, 'Didaktik in 2 Minuten'),

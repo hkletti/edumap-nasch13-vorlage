@@ -1,4 +1,4 @@
-"""Schüler-Edumap nach NaSch13-Vorlage (JSON-Import in Edumaps: Map erstellen → Importieren → Datei).
+"""Edumap für die Lernenden nach NaSch13-Vorlage (JSON-Import in Edumaps: Map erstellen → Importieren → Datei).
 Aufruf (nach build.py): python3 -I src/edumap.py   → edumap/<repo>.json
 Aufbau wie im Echtbetrieb: START (Hallo mit Vorlesen, Springen, So arbeitest du, Liga), je Einheit eine Spalte
 (Plan – Blätter (kein Code) – Lerncheck (Code → IServ) – anonymer Rückblick), am Ende „Für Lehrkräfte“.
@@ -8,7 +8,8 @@ R = pathlib.Path(__file__).resolve().parent.parent
 C = json.loads((R / 'src/config.json').read_text(encoding='utf-8'))
 P, MODE, F, FN, SHORT = C['pfx'], C['mode'], C['fach'], C['fach_name'], C['short']
 B = f"https://{C['owner']}.github.io/{C['repo']}/"
-IS = json.loads((R / 'src/iserv.json').read_text()) if (R / 'src/iserv.json').exists() else {}
+ISC = C.get('iserv_codes') or 0   # eine Sammel-Abgabe je Fach und Klasse
+CT = f"{C['klasse']} · {FN} · Lerncheck-Codes"
 IV = C.get('iserv_base', 'https://bbs2wob.de/iserv/exercise/show/')
 pages = {f.stem: re.search(r'<title>([^<]*)', f.read_text(encoding='utf-8')).group(1).split(' · ') for f in sorted((R / 'site').glob(P + '*.html'))}
 LCNAME = 'Mini-Lerncheck' if MODE == 'bes' else 'Lerncheck'
@@ -43,7 +44,7 @@ def vorlesen(text):
 
 
 def abgabe(tid):
-    return f"{{#📤 Code in IServ abgeben}}{{{IV}{IS[tid]}}}" if tid in IS else f"**Abgabe in IServ:** Aufgabe „{SHORT} · {FN} · Lerncheck …“"
+    return (f"{{#📤 Code in IServ abgeben}}{{{IV}{ISC}}}\n\n" if ISC else "") + f"**Abgabe in IServ:** „{CT}“. Steht da schon ein Code: neue Zeile, alte Codes stehen lassen."
 
 
 n_sh = {'bfs': 3, 'be': 2, 'bes': 1}[MODE]
@@ -65,9 +66,9 @@ hallo = box('👋 Hallo! Hier startest du', f"""{F} für die **Nachhaltige Schü
 jump = box('🧭 Zu meiner Einheit springen', '\n'.join(f"{{#Einheit {n}: {t}}}{{!#u{n}}}" for n, t in C['units'].items()) + f"\n\n{{#📚 Alle {FN}-Blätter}}{{{B}}}", 'Start', '#0f1222')
 so_t = f""" 1. **Üben – kein Code.** Plan und Blätter ausfüllen, am Handy oder am PC. Das Blatt zeigt sofort ✓ oder ✗. Nach 2 Fehlern kommt ein Tipp. Du gibst **nichts** in IServ ab. Das zählt als Mitarbeit.
 2. **{LCNAME} – mit Code.** Am Ende jeder Einheit: {DAUER}, allein, Seite nicht verlassen. Am Ende siehst du sofort deine **Note** und bekommst einen **Code**.
-3. **Code in IServ abgeben.** Bei der Aufgabe „{SHORT} · **{FN}** · Lerncheck …“.
+3. **Code in IServ abgeben.** Immer in dieselbe Abgabe „{CT}“. Jeder neue Code kommt in eine **neue Zeile**, alte Codes bleiben stehen.
 
-**Gut zu wissen:** Alles wird nur auf deinem Gerät gespeichert. Vielleicht wirst du für einen **{VT}** gelost. Dann gehst du in der nächsten Stunde zu {C['talk_who']} und gibst danach den **V-Code** bei derselben IServ-Aufgabe ab."""
+**Gut zu wissen:** Alles wird nur auf deinem Gerät gespeichert. Vielleicht wirst du für einen **{VT}** gelost. Dann gehst du in der nächsten Stunde zu {C['talk_who']} und gibst danach den **V-Code** in derselben IServ-Abgabe ab, auch in einer neuen Zeile."""
 so = box('📖 So arbeitest du', vorlesen('So arbeitest du. Drei Schritte. ' + so_t) + '\n\n' + so_t, 'Start', '#0f1222')
 liga = box('🏆 Großkirschig-Liga', f"""Auf den Arbeitsblättern sind kleine **Geheimnisse** versteckt. Wer eins findet, kann spielen und landet in der Bestenliste.
 

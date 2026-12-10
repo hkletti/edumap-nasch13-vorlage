@@ -32,10 +32,9 @@ src/gen/sg.py            Bausteine für Blätter und Lernchecks
 src/gen/u0.py, u1.py …   ein Generator je Einheit (u0 = Startblatt; u1 = Beispiel)
 src/content/             erzeugte Blätter und Lerncheck-Dateien (*-test.json)
 src/build.py             baut site/ (Hashes statt Lösungen, Ablauf-Kasten, „So geht's“-Zeile, QR, Kirsch-Arcade, Notenbuch)
-src/edumap.py            Schüler-Edumap → edumap/<repo>.json
+src/edumap.py            Edumap für die Lernenden → edumap/<repo>.json
 src/verstecke.js         Liste der Kirsch-Arcade-Verstecke → src/verstecke.json
 src/edumap_lehrkraft.py  Lehrkraft-Edumap → edumap/lehrkraft-<repo>.json
-src/iserv.json           IServ-Aufgabennummern je Lerncheck, z. B. {"bs101": 12345}
 src/test/pruefen.js      Prüfung: alle Seiten 360/1024 px, Lerncheck 100 %, Notenbuch liest den Code
 site/                    fertige Seiten (site/assets/style.css, blatt.js, kirsche.js … werden direkt gepflegt)
 extras/liga.php          optional: gemeinsame Bestenliste auf eigenem Webspace (PHP)
@@ -60,6 +59,7 @@ extras/liga.php          optional: gemeinsame Bestenliste auf eigenem Webspace (
 | `talk_who`, `talk_pct` | zu wem der Kurzvortrag geht, Los-Quote in % | `Frau Muster`, `17` |
 | `kuerzel` | Lehrkraft-Kürzel für die Datei fürs Notenprogramm | `mu` |
 | `iserv_base` | IServ-Adresse bis `/exercise/show/` | |
+| `iserv_codes` | Nummer der **einen** IServ-Abgabe „<klasse> · <fach_name> · Lerncheck-Codes“ (Tag NaSch13), in die die Lernenden alle Codes untereinander schreiben. 0 = noch nicht angelegt | `12345` |
 | `units`, `pages` | Einheiten und Buchseiten je Einheit | |
 | `schueler_map`, `lehrkraefte`, `kontakt` | für die Lehrkraft-Map | |
 | `liga_api` | Adresse der Liga. Standard: die gemeinsame NaSch13-Liga der BBS II. Leer = Bestenliste nur je Gerät | `https://kletti.uber.space/liga/liga.php` |
@@ -80,6 +80,10 @@ node <quellen>/src/test/pruefen.js <quellen>
 
 Die Beispiel-Einheit vor dem Echtbetrieb ersetzen (`u1.py` umschreiben, `units`/`pages` anpassen) und für jede weitere Einheit eine `u<n>.py` anlegen. Der Lerncheck-Präfix (z. B. `BPRA`) muss je Lerncheck eindeutig sein.
 
+## IServ
+
+Je Fach und Klasse gibt es **eine** Abgabe „<klasse> · <fach_name> · Lerncheck-Codes“ mit Tag „NaSch13“ (nur Texteingabe). Die Lernenden schreiben jeden neuen Code (auch den V-Code vom Kurzvortrag) in eine neue Zeile, alte Codes bleiben stehen. Die Nummer aus der Adresse kommt in `iserv_codes`, danach neu bauen. Das Notenbuch merkt sich schon eingelesene Codes.
+
 ## Noch nicht im Echtbetrieb getestet
 
 - Codes aus IServ kopieren und im Notenbuch einlesen (mit echten Abgaben)
@@ -99,4 +103,4 @@ Nur auf Wunsch einer Lehrkraft: Soll es nicht die gemeinsame Liste sein, `liga_a
 4. Die Adresse in `src/config.json` bei `liga_api` eintragen und neu bauen. `build.py` schreibt sie oben in `site/assets/kirsche.js`.
 5. Prüfen: `bestenliste.html` zeigt „Alle Fächer, alle Klassen, alle Geräte“.
 
-Gespeichert werden nur Spitzname (als Nummern), Fach, Spiel und Punkte, keine IP-Adressen, je Spitzname und Spiel nur der Bestwert. Mit `jedi` lassen sich Lehrkräfte als feste, unschlagbare Plätze ganz oben eintragen (Punkte knapp über der besten Schülerpunktzahl); bei einer eigenen Liga anpassen oder leer lassen.
+Gespeichert werden nur Spitzname (als Nummern), Fach, Spiel und Punkte, keine IP-Adressen, je Spitzname und Spiel nur der Bestwert. Mit `jedi` lassen sich Lehrkräfte als feste, unschlagbare Plätze ganz oben eintragen (Punkte knapp über der besten Punktzahl der Lernenden); bei einer eigenen Liga anpassen oder leer lassen.
