@@ -111,7 +111,7 @@ select.kl{border:1px solid var(--line);border-radius:10px;padding:.3rem .4rem;mi
       <div class="msg" id="msg" role="status"></div>
     </div>
   </div>
-  <div class="bar"><h2 style="margin:0">Fächer</h2><button class="btn soft sm no-print" id="csvall" type="button">Alle Noten als CSV</button></div>
+  <div class="bar"><h2 style="margin:0">Fächer</h2><button class="btn soft sm no-print" id="csvall" type="button" title="Nur zum Ansehen, nicht fürs Notenprogramm">Übersicht aller Noten (CSV)</button></div>
   <div class="tiles" id="tiles"></div>
   <h2 id="talks-h">Offene Kurzvorträge</h2>
   <div class="card" id="talks"></div>
@@ -120,7 +120,7 @@ select.kl{border:1px solid var(--line);border-radius:10px;padding:.3rem .4rem;mi
 <section id="fach" hidden>
   <button class="btn soft sm back no-print" id="back" type="button">← Alle Fächer</button>
   <div class="bar"><h2 id="f-title" style="margin:0"></h2>
-    <div class="row no-print"><button class="btn sm" id="csv" type="button">Als Tabelle speichern</button><button class="btn soft sm" id="copy" type="button">Kopieren</button><button class="btn sm" id="tl" type="button" style="background:#13996b">Datei fürs Notenprogramm</button><button class="btn soft sm" id="csvlong" type="button">CSV je Lerncheck</button><button class="btn soft sm" id="print" type="button">Drucken / PDF</button><button class="btn soft sm" id="roster" type="button">Namensliste einfügen</button></div></div>
+    <div class="row no-print"><button class="btn sm" id="csv" type="button" title="Nur zum Ansehen, nicht fürs Notenprogramm">Übersicht speichern</button><button class="btn soft sm" id="copy" type="button">Kopieren</button><button class="btn sm" id="tl" type="button" style="background:#13996b">Datei fürs Notenprogramm</button><button class="btn soft sm" id="csvlong" type="button">CSV je Lerncheck</button><button class="btn soft sm" id="print" type="button">Drucken / PDF</button><button class="btn soft sm" id="roster" type="button">Namensliste einfügen</button><button class="btn soft sm" id="namenjs" type="button" title="Für die Namensprüfung im Lerncheck: enthält nur Fingerabdrücke, keine Namen">Datei für die Namensprüfung</button></div></div>
   <div class="chips no-print" id="kl-chips"></div>
   <div class="howto no-print"><b>So kommt es in dein Notenprogramm:</b><br>1. Einmal je Klasse: Im Notenprogramm „Als CSV exportieren“, hier „Namensliste einfügen“ → Datei laden. Dann stimmen alle Namen genau.<br>2. Klasse antippen → <b>„Datei fürs Notenprogramm“</b>.<br>3. Im Notenprogramm im selben Fach „Teilleistung importieren“ → diese Datei. Die Lernchecks zählen dann 50 %, deine Mitarbeit die anderen 50 %. <span class="muted">Ohne Import: Klausur „Lernchecks“ mit max. 100 Punkten anlegen und Ø % als Punkte eintippen.</span></div>
   <div class="chips no-print" id="view-sw" style="margin-top:8px"><span style="align-self:center;font-weight:700;margin-right:4px">Zeigen:</span><button class="chip" data-view="note" type="button">Noten</button><button class="chip" data-view="pkt" type="button">Punkte</button></div>
@@ -132,7 +132,7 @@ select.kl{border:1px solid var(--line);border-radius:10px;padding:.3rem .4rem;mi
 </section>
 
 <div class="foot no-print">
-  <div class="row"><button class="btn soft sm" id="backup" type="button">Sicherung speichern</button><label class="btn soft sm">Sicherung laden<input type="file" id="restore" accept=".json" hidden></label><button class="btn ghost sm" id="wipe" type="button">Alles löschen</button></div>
+  <div class="row"><button class="btn soft sm" id="backup" type="button">Sicherung speichern</button><label class="btn soft sm" title="Ersetzt alles auf diesem Gerät">Sicherung laden<input type="file" id="restore" accept=".json" hidden></label><label class="btn soft sm" title="Behält alles und fügt Neues aus der Datei hinzu (z. B. von einem zweiten Gerät oder einer Kollegin)">Sicherung dazuladen<input type="file" id="merge" accept=".json" hidden></label><button class="btn ghost sm" id="wipe" type="button">Alles löschen</button></div>
   <p>Alle Namen und Codes bleiben nur in diesem Browser. Nichts wird gesendet. Speichere ab und zu eine Sicherung. Die Seite enthält keine Lösungen.</p>
 </div>
 </div>
@@ -145,6 +145,10 @@ select.kl{border:1px solid var(--line);border-radius:10px;padding:.3rem .4rem;mi
 const FAECHER = [{"repo": "nasch13-bfs-hw-beispiel", "fach": "Beispiel", "bg": "BFS-HW", "klassen": ["KLASSE"], "farbe": "#475569", "soft": "#f3f4f6", "tests": ["BPRA"]}];
 const TESTBASE = "/";
 const C = window.NaschCore, $ = (s) => document.querySelector(s), LS = "nasch13:notenbuch:nasch13-bfs-hw-beispiel";
+/* sprechende Dateinamen: WOFÜR_Notenbuch_Fach_Klasse_Datum */
+const GRP = 'Notenbuch Beispiel'.replace(/^Notenbuch /, '');
+const fn = (...parts) => parts.filter(Boolean).join('_').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss').replace(/\s*&\s*/g, '-').replace(/[^A-Za-z0-9_.\-]+/g, '-') ;
+const heute = () => new Date().toLocaleDateString('sv');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const GR = ['', 'sehr gut', 'gut', 'befriedigend', 'ausreichend', 'mangelhaft', 'ungenügend'];
 let S = { codes: {}, people: {}, talk: {}, meta: {} };
@@ -208,17 +212,24 @@ function compute() {
     let d; try { d = C.readResult(TESTS, code); } catch (e) { return; }
     const T = d.test, ok = d.paper.map((p, i) => C.isCorrect(T, p, d.answers[i]));
     const pts = ok.filter(Boolean).length, pct = 100 * pts / ok.length;
-    let name = info.name || '';
+    const hand = info.who && S.people[info.who] ? S.people[info.who].name : '';
+    let name = hand || info.name || '';
     const known = Object.values(S.people).find((p) => C.nameHash(p.name) === d.nameHash);
+    let aehnlich = false;
     if (!name && known) name = known.name;
+    if (!name) { // anders geschrieben? (nur ein Vorname, nur ein Teil des Nachnamens): nur wenn genau eine Person passt
+      const fits = Object.values(S.people).filter((p) => p.roster && nameVariants(p).some((v) => C.nameHash(v) === d.nameHash));
+      if (fits.length === 1) { name = fits[0].name; aehnlich = true; }
+    }
     const flags = [];
     if (!name) flags.push('kein Name');
-    else if (C.nameHash(name) !== d.nameHash) flags.push('Name passt nicht zum Code');
+    else if (aehnlich) flags.push('Name anders geschrieben als in der Namensliste');
+    else if (!hand && C.nameHash(name) !== d.nameHash) flags.push('Name passt nicht zum Code');
     if (d.leaves) flags.push('Seite ' + d.leaves + '× verlassen');
     if (d.minutes < 3) flags.push('nur ' + d.minutes + ' Min.');
     const why = C.talkDraw(T, { seed: d.seed, leaves: d.leaves, minutes: d.minutes });
     const tp = why ? C.talkPick(T, d.seed, d.paper.map((p, i) => (ok[i] ? null : T.questions[p.qi].tk))) : null;
-    res.push({ code, T, d, ok, pts, pct, g: C.gradeOf(Math.floor(pct + 1e-9), T.noteKey), name: name || '(ohne Namen)', key: C.normName(name) || code, flags, why, tp, fach: FACH_OF[T.prefix] });
+    res.push({ code, T, d, ok, pts, pct, g: C.gradeOf(Math.floor(pct + 1e-9), T.noteKey), name: name || '(ohne Namen)', key: C.normName(name) || code, flags, why, tp, fach: FACH_OF[T.prefix], hand: !!hand });
   });
   res.forEach((r) => {
     let st = S.talk[r.code] || '';
@@ -228,6 +239,13 @@ function compute() {
     r.talk = st; r.final = st === 'nein' ? 'x' : r.g;
   });
   return res;
+}
+function nameVariants(p) {
+  const vw = String(p.vn || '').split(/[\s-]+/).filter(Boolean), nw = String(p.nn || '').split(/[\s-]+/).filter(Boolean);
+  if (!vw.length || !nw.length) return [];
+  const out = new Set();
+  [vw.join(' '), vw[0], ...vw].forEach((v) => [nw.join(' '), nw[0], nw[nw.length - 1]].forEach((n) => out.add(v + ' ' + n)));
+  return [...out];
 }
 function personKl(r, all) {
   const p = S.people[r.key];
@@ -315,10 +333,22 @@ function details(code) {
     '<p><b>' + r.pts + ' von ' + r.ok.length + '</b> richtig · ' + pctTxt(r.pct) + ' % · Note <b>' + r.g + '</b> (' + GR[r.g] + ')</p>' +
     '<p>Kurzvortrag: <b>' + tl + '</b>' + (r.tp ? '<br><small>' + esc(r.tp[0].t) + ' + ' + esc(r.tp[1].t) + '</small>' : '') + '</p>' +
     (r.flags.length ? '<p style="color:var(--g6)"><b>Auffällig:</b> ' + esc(r.flags.join(', ')) + '</p>' : '') +
+    whoBox(r) +
     '<div>' + r.d.paper.map((p, i) => '<div class="res"><span class="' + (r.ok[i] ? 'ok' : 'no') + '">' + (r.ok[i] ? '✓' : '✗') + '</span><span>' + esc(C.fillText(r.T.questions[p.qi].q, p.params)) + '</span></div>').join('') + '</div>' +
     (r.tp ? '<div class="row" style="margin-top:12px"><button class="btn sm" style="background:var(--g1)" data-t="ja" data-code="' + esc(r.code) + '">✓ Vortrag bestätigt</button><button class="btn soft sm" data-t="nein" data-code="' + esc(r.code) + '">✗ nicht bestätigt</button></div>' : '') +
     '<div class="row" style="margin-top:12px"><button class="btn ghost sm" data-del="' + esc(r.code) + '">Diesen Code entfernen</button><button class="btn sm" id="mclose">Schließen</button></div>';
   $('#modal').classList.add('on');
+}
+/* Code von Hand einer Person aus der Namensliste zuordnen */
+function whoBox(r) {
+  const ppl = Object.entries(S.people).filter(([k, p]) => p.roster && (p.f ? p.f.indexOf(r.fach.repo) >= 0 : r.fach.klassen.indexOf(p.kl) >= 0))
+    .map(([k, p]) => [k, p.nn ? p.nn + ', ' + p.vn : nv(p.name), p.kl || '']).sort((a, b) => a[2].localeCompare(b[2]) || a[1].localeCompare(b[1], 'de'));
+  if (!ppl.length && !r.hand) return '';
+  const cur = (S.codes[r.code] || {}).who || '';
+  return '<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--soft,#f3f1fb)"><label for="who-sel"><b>Gehört zu:</b></label> ' +
+    '<select id="who-sel" data-code="' + esc(r.code) + '"><option value="">' + (r.hand ? '– Zuordnung aufheben –' : '– bitte wählen –') + '</option>' +
+    ppl.map(([k, n, kl]) => '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(n + (kl ? ' · ' + kl : '')) + '</option>').join('') + '</select>' +
+    '<br><small style="color:var(--muted)">' + (r.hand ? 'Von dir zugeordnet.' : 'Nur nötig, wenn hier der falsche oder kein Name steht. Den Code findest du in IServ mit Strg+F: ') + (r.hand ? '' : '<b>' + esc(r.code) + '</b>') + '</small></div>';
 }
 function closeModal() { $('#modal').classList.remove('on'); }
 
@@ -340,6 +370,7 @@ document.addEventListener('click', (e) => {
   if (t.id === 'mclose') closeModal();
 });
 document.addEventListener('change', (e) => {
+  if (e.target.id === 'who-sel') { const c = e.target.dataset.code, info = S.codes[c] = S.codes[c] || {}; if (e.target.value) info.who = e.target.value; else delete info.who; store(); closeModal(); render(); return; }
   if (e.target.matches('select.kl')) { const k = e.target.dataset.p; S.people[k] = Object.assign(S.people[k] || {}, { kl: e.target.value }); store(); renderFach(); }
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
@@ -351,7 +382,7 @@ $('#clip').addEventListener('click', () => {
 });
 $('#csv').addEventListener('click', (e) => {
   const csv = '﻿' + table().map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'noten-' + cur.repo.replace('nasch13-', '') + (klFilter ? '-' + klFilter : '') + '.csv'; a.click(); flash(e.target, 'Gespeichert ✓'); }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = fn('NUR-ANSEHEN Uebersicht-Noten', cur.fach + ' ' + cur.bg, klFilter, heute()) + '.csv'; a.click(); flash(e.target, 'Gespeichert ✓'); }
   catch (err) { flash(e.target, 'Bitte „Kopieren“ nutzen'); }
 });
 $('#copy').addEventListener('click', (e) => {
@@ -415,14 +446,14 @@ function saveCsv(btn, data, name) {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click(); flash(btn, 'Gespeichert ✓'); }
   catch (err) { flash(btn, 'Bitte „Kopieren“ nutzen'); }
 }
-$('#csvall').addEventListener('click', (e) => { const keep = cur, kf = klFilter; let all = []; klFilter = ''; FAECHER.forEach((f, i) => { cur = f; const t = longTable(); all = all.concat(i ? t.slice(1) : t); }); cur = keep; klFilter = kf; saveCsv(e.target, all, 'noten-alle.csv'); });
+$('#csvall').addEventListener('click', (e) => { const keep = cur, kf = klFilter; let all = []; klFilter = ''; FAECHER.forEach((f, i) => { cur = f; const t = longTable(); all = all.concat(i ? t.slice(1) : t); }); cur = keep; klFilter = kf; saveCsv(e.target, all, fn('NUR-ANSEHEN Uebersicht-alle-Noten', GRP, heute()) + '.csv'); });
 $('#tl').addEventListener('click', (e) => {
   const kls = [...new Set(rows(cur).map((p) => p.kl).filter(Boolean))];
   const kl = klFilter || (kls.length === 1 ? kls[0] : '');
   if (!kl) { flash(e.target, 'Erst oben eine Klasse antippen'); return; }
-  saveCsv(e.target, tlTable(kl), 'Teilleistung_' + kl + '_' + cur.fach + '.csv');
+  saveCsv(e.target, tlTable(kl), fn('FUERS-NOTENPROGRAMM Teilleistung', cur.fach, kl, heute()) + '.csv');
 });
-$('#csvlong').addEventListener('click', (e) => saveCsv(e.target, longTable(), 'noten-einzeln-' + cur.repo.replace('nasch13-', '') + (klFilter ? '-' + klFilter : '') + '.csv'));
+$('#csvlong').addEventListener('click', (e) => saveCsv(e.target, longTable(), fn('NUR-ANSEHEN Noten-je-Lerncheck', cur.fach + ' ' + cur.bg, klFilter, heute()) + '.csv'));
 $('#roster').addEventListener('click', () => {
   const kls = cur.klassen;
   $('#mbox').innerHTML = '<h3 style="margin:.2rem 0">Namensliste einfügen</h3><p>Damit siehst du auch, wer noch nichts abgegeben hat, und die Namen passen genau zum Notenprogramm.</p><p><b>Am besten:</b> Im Notenprogramm bei der Klasse und dem Fach „Als CSV exportieren“ und die Datei hier laden. <label class="btn go sm" style="margin-top:4px">CSV aus dem Notenprogramm laden<input type="file" id="r-file" accept=".csv,text/csv" hidden></label></p><p class="muted" style="color:var(--muted)">Oder eine Namensliste einfügen, ein Name pro Zeile:</p>' +
@@ -448,12 +479,42 @@ $('#roster').addEventListener('click', () => {
 });
 $('#print').addEventListener('click', () => { try { window.print(); } catch (e) {} });
 $('#backup').addEventListener('click', (e) => {
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'notenbuch-sicherung-' + new Date().toLocaleDateString('sv') + '.json'; a.click(); flash(e.target, 'Gespeichert ✓'); }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({ notenbuch: GRP }, S))], { type: 'application/json' })); a.download = fn('SICHERUNG Notenbuch', GRP, heute()) + '.json'; a.click(); flash(e.target, 'Gespeichert ✓'); }
   catch (err) { flash(e.target, 'Ging nicht'); }
 });
 $('#restore').addEventListener('change', (e) => {
   const f = e.target.files[0]; if (!f) return;
-  f.text().then((t) => { try { const x = JSON.parse(t); S = { codes: x.codes || {}, people: x.people || {}, talk: x.talk || {}, meta: x.meta || {} }; store(); render(); $('#msg').textContent = 'Sicherung geladen.'; } catch (err) { $('#msg').textContent = 'Das ist keine Sicherung.'; } });
+  f.text().then((t) => { try { const x = JSON.parse(t); if (!x.codes) throw 0; if (x.notenbuch && x.notenbuch !== GRP) { $('#msg').textContent = 'Das ist die Sicherung vom Notenbuch ' + x.notenbuch + '. Lade sie dort.'; return; } S = { codes: x.codes || {}, people: x.people || {}, talk: x.talk || {}, meta: x.meta || {} }; store(); render(); $('#msg').textContent = 'Sicherung geladen.'; } catch (err) { $('#msg').textContent = 'Das ist keine Sicherung.'; } });
+});
+/* Sicherung dazuladen: nichts geht verloren, Neues kommt dazu; bei Widerspruch gilt, was schon hier ist */
+function mergeIn(x) {
+  let nc = 0, np = 0;
+  Object.entries(x.codes || {}).forEach(([c, i]) => { const o = S.codes[c]; if (!o) { S.codes[c] = i; nc++; return; } if (!o.name && i.name) o.name = i.name; if (!o.who && i.who) o.who = i.who; });
+  Object.entries(x.people || {}).forEach(([k, p]) => {
+    const o = S.people[k]; if (!o) { S.people[k] = p; np++; return; }
+    Object.keys(p).forEach((f) => { if (o[f] == null || o[f] === '') o[f] = p[f]; });
+    if (p.roster) o.roster = true;
+    if (p.f) o.f = [...new Set((o.f || []).concat(p.f))];
+  });
+  Object.entries(x.talk || {}).forEach(([c, t]) => { if (!S.talk[c]) S.talk[c] = t; });
+  Object.entries(x.meta || {}).forEach(([k, m]) => { if (!S.meta[k]) S.meta[k] = m; });
+  return [nc, np];
+}
+$('#merge').addEventListener('change', (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then((t) => { try { const x = JSON.parse(t); if (!x.codes) throw 0; if (x.notenbuch && x.notenbuch !== GRP) { $('#msg').textContent = 'Das ist die Sicherung vom Notenbuch ' + x.notenbuch + '. Lade sie dort.'; return; }
+    const [nc, np] = mergeIn(x); store(); render(); $('#msg').textContent = 'Zusammengeführt: ' + nc + ' neue Codes, ' + np + ' neue Namen. Alles andere war schon da.'; } catch (err) { $('#msg').textContent = 'Das ist keine Sicherung.'; } });
+  e.target.value = '';
+});
+/* namen.js für die Namensprüfung im Lerncheck: nur 12-Bit-Fingerabdrücke der Namen dieses Fachs, keine Namen */
+$('#namenjs').addEventListener('click', (e) => {
+  const hs = new Set(); let n = 0;
+  Object.values(S.people).forEach((p) => { if (!p.roster || !(p.f ? p.f.indexOf(cur.repo) >= 0 : cur.klassen.indexOf(p.kl) >= 0)) return; n++;
+    const vn = p.vn || String(p.name).split(' ').slice(0, -1).join(' '), nn = p.nn || String(p.name).split(' ').slice(-1)[0];
+    hs.add(C.nameHash(vn + ' ' + nn)); const v0 = String(vn).split(/[\s-]+/)[0]; if (v0 && v0 !== vn) hs.add(C.nameHash(v0 + ' ' + nn)); });
+  if (!n) { flash(e.target, 'Erst „Namensliste einfügen“'); return; }
+  const js = '/* Fingerabdrücke (12 Bit) der Namen aus den Klassenlisten – keine Namen. Stand ' + heute() + ', ' + n + ' Personen. */\nwindow.NASCH_NAMEN = ' + JSON.stringify([...hs].sort((a, b) => a - b)) + ';\n';
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([js], { type: 'text/javascript' })); a.download = 'namen.js'; a.click(); flash(e.target, n + ' Namen ✓'); } catch (err) { flash(e.target, 'Ging nicht'); }
 });
 $('#wipe').addEventListener('click', () => {
   $('#mbox').innerHTML = '<p><b>Wirklich alles löschen?</b></p><p>Alle eingelesenen Codes und Namen auf diesem Gerät werden entfernt. Speichere vorher eine Sicherung.</p><div class="row"><button class="btn soft sm" id="mclose">Abbrechen</button><button class="btn sm" style="background:var(--g6)" id="wipe-yes">Ja, löschen</button></div>';
