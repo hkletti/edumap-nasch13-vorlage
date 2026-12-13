@@ -84,9 +84,14 @@ Die Beispiel-Einheit vor dem Echtbetrieb ersetzen (`u1.py` umschreiben, `units`/
 
 Je Fach und Klasse gibt es **eine** Abgabe „<klasse> · <fach_name> · Lerncheck-Codes“ mit Tag „NaSch13“ (nur Texteingabe). Die Lernenden schreiben jeden neuen Code (auch den V-Code vom Kurzvortrag) in eine neue Zeile, alte Codes bleiben stehen. Die Nummer aus der Adresse kommt in `iserv_codes`, danach neu bauen. Das Notenbuch merkt sich schon eingelesene Codes.
 
-## Noch nicht im Echtbetrieb getestet
+Codes einlesen ist im Echtbetrieb erprobt: je Person die Abgabe-Seite öffnen, Text kopieren, im Notenbuch einfügen, „Einlesen“. Steht danach „(ohne Namen)“ in der Liste: Note antippen → „Gehört zu:“ → Person wählen.
 
-- Codes aus IServ kopieren und im Notenbuch einlesen (mit echten Abgaben)
+## Namensprüfung im Lerncheck
+
+`site/assets/namen.js` enthält nur Fingerabdrücke der Namen (keine Namen). Leer = keine Prüfung. Erzeugen: Notenbuch → Fach → „Namensliste einfügen“ → „Datei für die Namensprüfung“ → `namen.js` in `site/assets/` ersetzen und veröffentlichen. Neue Person in der Klasse: Liste neu laden, Datei neu erzeugen.
+
+## Noch nicht abschließend getestet
+
 - „Datei fürs Notenprogramm“ → „Teilleistung importieren“ im Notenprogramm der BBS II
 
 Beim ersten Mal genau hinschauen. Ausweg, falls der Import nicht klappt: Lernchecks als eine Klausur „Lernchecks“ mit 100 Punkten eintragen, Ø % als Punkte.
